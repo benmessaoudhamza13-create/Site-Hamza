@@ -22,7 +22,7 @@ const EMAIL = "hamza.ben-messaoud@hec.ca";
 const FEATURED = ["modele-factoriel-devises", "cad-usd-determinants", "dollarama-esg", "gamestop-robinhood"];
 const featured = FEATURED.map((s) => projets.find((p) => p.slug === s)!).filter(Boolean);
 
-/* Formation : le CV, plus deux étapes qu’il ne liste pas. */
+/* Formation : le CV, plus l’échange que le CV mentionne dans le B.A.A. */
 const etudes: Entree[] = [
   ...formation,
   {
@@ -30,15 +30,6 @@ const etudes: Entree[] = [
     lieu: { fr: "Tecnológico de Monterrey", en: "Tecnológico de Monterrey" },
     periode: { fr: "", en: "" },
     sigle: "TEC",
-  },
-  {
-    titre: {
-      fr: "Année préparatoire complétée, puis un semestre en génie civil, avant de transférer en finance à HEC",
-      en: "Completed the preparatory year and one semester of Civil Engineering before transferring to Finance at HEC",
-    },
-    lieu: { fr: "Polytechnique Montréal", en: "Polytechnique Montréal" },
-    periode: { fr: "", en: "" },
-    sigle: "PM",
   },
 ];
 
