@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 import { LangProvider } from "@/lib/i18n";
+import Spotlight from "@/components/Spotlight";
 import "./globals.css";
 
-/* Polices auto-hébergées : le site ne dépend d'aucun service externe pour
-   s'afficher. Source Serif 4 (titres et lecture), Libre Franklin (interface,
-   chiffres). Licences dans src/fonts. */
-const sourceSerif = localFont({
-  variable: "--font-source-serif",
+/* Inter auto-hébergée (licence dans src/fonts). */
+const inter = localFont({
+  variable: "--font-inter",
   src: [
-    { path: "../fonts/SourceSerif4-Variable.woff2", style: "normal", weight: "200 900" },
-    { path: "../fonts/SourceSerif4-Variable-Italic.woff2", style: "italic", weight: "200 900" },
+    { path: "../fonts/Inter-Variable.woff2", style: "normal", weight: "100 900" },
+    { path: "../fonts/Inter-Variable-Italic.woff2", style: "italic", weight: "100 900" },
   ],
-  display: "swap",
-});
-
-const franklin = localFont({
-  variable: "--font-franklin",
-  src: [{ path: "../fonts/LibreFranklin-Variable.woff2", style: "normal", weight: "100 900" }],
   display: "swap",
 });
 
@@ -30,7 +21,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL("https://site-hamza.vercel.app"),
   title: {
-    default: "Hamza Benmessaoud | Économie appliquée et finance",
+    default: "Hamza Benmessaoud",
     template: "%s | Hamza Benmessaoud",
   },
   description,
@@ -38,14 +29,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_CA",
     siteName: "Hamza Benmessaoud",
-    title: "Hamza Benmessaoud | Économie appliquée et finance",
+    title: "Hamza Benmessaoud",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hamza Benmessaoud | Économie appliquée et finance",
+    title: "Hamza Benmessaoud",
     description,
   },
+};
+
+export const viewport = {
+  themeColor: "#0f172a",
 };
 
 export default function RootLayout({
@@ -54,20 +49,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${sourceSerif.variable} ${franklin.variable} h-full`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="fr" className={`${inter.variable} scroll-pt-24`}>
+      <body className="bg-slate-900 font-sans leading-relaxed text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900">
         <LangProvider>
-          <a
-            href="#contenu"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-3 focus:py-2"
-          >
-            Aller au contenu
-          </a>
-          <Nav />
-          <main id="contenu" className="flex flex-1 flex-col">
+          <div className="group/spotlight relative">
+            <Spotlight />
             {children}
-          </main>
-          <Footer />
+          </div>
         </LangProvider>
         <Analytics />
       </body>

@@ -14,9 +14,12 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BUILD_DATE: buildDate,
   },
   async redirects() {
-    // L'ancienne section /macro est remplacée par /revue.
+    // Anciennes adresses : /macro devient /revue ; Mon parcours et Contact
+    // sont maintenant des sections de l'accueil.
     return [
       { source: "/macro", destination: "/revue", permanent: true },
+      { source: "/apropos", destination: "/", permanent: false },
+      { source: "/contact", destination: "/", permanent: false },
       { source: "/macro/:slug", destination: "/revue/:slug", permanent: true },
     ];
   },
