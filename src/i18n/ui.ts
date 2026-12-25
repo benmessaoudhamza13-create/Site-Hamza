@@ -21,20 +21,29 @@ export const ui = {
     upcoming: l("À venir", "Upcoming"),
   },
   home: {
-    hello: l("Bonjour, je m’appelle Hamza Benmessaoud. Bienvenue dans mon ", "Hello, my name is Hamza Benmessaoud. Welcome to my "),
-    accent: l("répertoire de projets et d’accomplissements", "repository of projects and accomplishments"),
-    intro: l("Introduction", "Introduction"),
+    role: l(
+      "Analyste économique au Fonds BNI-HEC Montréal et candidat à la M.Sc. en finance de marché à HEC Montréal.",
+      "Economic Analyst at the Fonds BNI-HEC Montréal and M.Sc. candidate in Market Finance at HEC Montréal.",
+    ),
+    pitch: l(
+      "Je travaille sur des thèses macro (taux, devises, matières premières) et sur leur traduction en décisions d’allocation.",
+      "I work on macro theses (rates, currencies, commodities) and on turning them into allocation decisions.",
+    ),
+    seeProjects: l("Voir les projets", "See the projects"),
+    seeCv: l("Voir mon CV", "View my résumé"),
     now: l("En ce moment", "Right now"),
-    projects: l("Projets", "Projects"),
-    seeProject: l("Voir le projet", "See the project"),
-    allProjects: l("Voir tous les projets", "See all projects"),
-    revue: l("Revue macro", "Macro notes"),
+    projects: l("Projets choisis", "Selected projects"),
+    allProjects: l("Tous les projets", "All projects"),
+    revue: l("Dernière note macro", "Latest macro note"),
     readNote: l("Lire la note", "Read the note"),
     allNotes: l("Toutes les notes", "All notes"),
-    links: l("Liens", "Links"),
   },
   apropos: {
-    title: l("À propos de moi.", "About me."),
+    title: l("À propos", "About"),
+    lead: l(
+      "Mon parcours, ce qui m’intéresse et ce que je fais à côté des cours.",
+      "My path, what interests me and what I do outside class.",
+    ),
     formation: l("Formation", "Education"),
     interets: l("Ce qui m’intéresse", "What interests me"),
     maintenant: l("Où j’en suis", "Where I am now"),
@@ -45,7 +54,9 @@ export const ui = {
     cvLink: l("Voir mon CV", "View my résumé"),
   },
   projets: {
-    title: l("Mes projets.", "My projects."),
+    title: l("Projets", "Projects"),
+    all: l("Tous", "All"),
+    filter: l("Filtrer les projets", "Filter projects"),
     aboutLabel: l("À propos des projets", "About the projects"),
     about: l(
       "Travaux de cours, compétitions et projets en cours, en finance et en économie appliquée. Chaque projet a sa page, avec le document complet en PDF quand il existe. Pour les travaux d’équipe, je nomme les gens avec qui je les ai faits.",
@@ -71,7 +82,7 @@ export const ui = {
     "Économie appliquée": l("Économie appliquée", "Applied economics"),
   },
   revue: {
-    title: l("Revue macro.", "Macro notes."),
+    title: l("Revue macro", "Macro notes"),
     aboutLabel: l("À propos", "About"),
     about: l(
       "Des notes d’analyse macroéconomique, une idée à la fois : ce qui a bougé, pourquoi ça compte, ce que je surveille ensuite. Chaque note existe aussi en PDF.",
@@ -88,7 +99,7 @@ export const ui = {
     frenchOnly: l("", "In French"),
   },
   contact: {
-    title: l("Parlons-en.", "Let’s talk."),
+    title: l("Contact", "Contact"),
     label: l("Échanger", "Get in touch"),
     intro: l(
       "Je suis toujours en apprentissage et j’aime échanger avec des gens aux parcours différents, que ce soit en marchés des capitaux, en gestion de portefeuille, en finance d’entreprise ou ailleurs. N’hésitez pas à m’écrire : un coffee chat est toujours bienvenu.",
@@ -103,7 +114,7 @@ export const ui = {
     copied: l("Copiée", "Copied"),
   },
   cv: {
-    title: l("Mon CV.", "My résumé."),
+    title: l("CV", "Résumé"),
     contact: l("Coordonnées", "Contact"),
     languages: l("Langues", "Languages"),
     profil: l("Profil", "Profile"),
@@ -116,13 +127,19 @@ export const ui = {
     download: l("Télécharger le PDF", "Download the PDF"),
     otherLang: l("English version (PDF)", "Version française (PDF)"),
     pdfNote: l(
-      "La même chose, mise en page sur une feuille pour l’imprimer ou la joindre.",
-      "The same content, laid out on one sheet to print or attach.",
+      "Mon parcours en une page. Le PDF contient la même chose, prêt à imprimer ou à joindre.",
+      "My background on one page. The PDF has the same content, ready to print or attach.",
     ),
     see: l("Voir le projet", "See the project"),
     seeNotes: l("Lire la revue", "Read the notes"),
   },
   footer: {
+    tagline: l(
+      "Finance de marché et économie appliquée, HEC Montréal. Montréal, Québec.",
+      "Market finance and applied economics, HEC Montréal. Montréal, Quebec.",
+    ),
+    pages: l("Pages", "Pages"),
+    reach: l("Me joindre", "Reach me"),
     credit: l(
       "Mise en page adaptée du thème Yourfolio (licence MIT). Construit avec Next.js, déployé avec Vercel.",
       "Layout adapted from the Yourfolio theme (MIT license). Built with Next.js, deployed with Vercel.",

@@ -24,14 +24,10 @@ export default function ContactPage() {
 
   return (
     <>
-      <Hero size="lg">{t(ui.contact.title)}</Hero>
+      <Hero title={t(ui.contact.title)} lead={<p>{t(ui.contact.intro)}</p>} />
 
       <Rows>
-        <Row label={t(ui.contact.label)}>
-          <p>{t(ui.contact.intro)}</p>
-        </Row>
-
-        <Row label={t(ui.contact.email)} line>
+        <Row label={t(ui.contact.email)}>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href={`mailto:${EMAIL}`} className={big}>
               {EMAIL}

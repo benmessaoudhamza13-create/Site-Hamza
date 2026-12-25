@@ -6,7 +6,8 @@ import type { NoteMeta } from "@/lib/revue";
 import { statusOf, useToday, type Status } from "@/lib/dates";
 import { useLang, useT, type L } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
-import { Hero, Row, Rows } from "@/components/blocks";
+import { Band, Hero } from "@/components/blocks";
+import ProjectCard from "@/components/ProjectCard";
 
 const FEATURED = ["modele-factoriel-devises", "cad-usd-determinants", "dollarama-esg"];
 const featured = FEATURED.map((s) => projets.find((p) => p.slug === s)!).filter(Boolean);
@@ -47,7 +48,9 @@ const maintenant: { start: string | null; end: string | null; quoi: L; ou: L; li
 function StatusTag({ s }: { s: Status }) {
   const t = useT();
   return (
-    <span className={`mr-2 inline-block text-[0.8125rem] font-bold uppercase tracking-wide ${s === "current" ? "text-accent" : "text-[#8f5a12]"}`}>
+    <span
+      className={`inline-block px-2 py-0.5 text-[0.75rem] font-bold ${s === "current" ? "bg-white text-accent" : "border border-white/70 text-white"}`}
+    >
       {t(ui.status[s])}
     </span>
   );
@@ -66,115 +69,107 @@ export default function HomeView({ notes }: { notes: NoteMeta[] }) {
 
   return (
     <>
-      <Hero skyline>
-        {t(ui.home.hello)}
-        <span className="text-accent">{t(ui.home.accent)}</span>.
-      </Hero>
+      <Hero
+        skyline
+        title="Hamza Benmessaoud"
+        lead={
+          <>
+            <p className="font-semibold text-ink">{t(ui.home.role)}</p>
+            <p className="mt-2">{t(ui.home.pitch)}</p>
+          </>
+        }
+        actions={
+          <>
+            <Link href="/projets" className="btn btn-accent">
+              {t(ui.home.seeProjects)}
+            </Link>
+            <Link href="/cv" className="btn btn-line">
+              {t(ui.home.seeCv)}
+            </Link>
+            <a href="https://linkedin.com/in/hamza-benmessaoud" target="_blank" rel="noreferrer noopener" className="a px-2">
+              LinkedIn
+            </a>
+          </>
+        }
+      />
 
-      <Rows>
-        <Row label={t(ui.home.intro)}>
-          {lang === "fr" ? (
-            <p>
-              Je suis candidat à la M.Sc. en finance de marché à HEC Montréal et analyste économique au{" "}
-              <strong>Fonds BNI-HEC Montréal</strong>. Ce site est un petit coin du Web où je range les projets dont je
-              suis fier, mes notes macro et mon parcours. Pour en savoir plus sur moi, voyez la page{" "}
-              <Link href="/apropos" className="a">
-                À propos
-              </Link>
-              .
-            </p>
-          ) : (
-            <p>
-              I’m an M.Sc. candidate in Market Finance at HEC Montréal and an economic analyst at the{" "}
-              <strong>Fonds BNI-HEC Montréal</strong>. This site is a small corner of the Web where I keep the projects
-              I’m proud of, my macro notes and my path. To learn more about me, see the{" "}
-              <Link href="/apropos" className="a">
-                About
-              </Link>{" "}
-              page.
-            </p>
-          )}
-        </Row>
-
-        {rows.length ? (
-          <Row label={t(ui.home.now)}>
-            <ul className="space-y-4">
-              {rows.map(({ m, s }) => (
-                <li key={m.quoi.fr}>
-                  <StatusTag s={s} />
+      {rows.length ? (
+        <Band title={t(ui.home.now)} tone="blue">
+          <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {rows.map(({ m, s }) => (
+              <li key={m.quoi.fr} className="border-t-2 border-white/40 pt-5">
+                <StatusTag s={s} />
+                <p className="mt-3 text-[1.125rem] font-bold leading-snug">
                   {m.lien ? (
-                    <Link href={m.lien} className="a">
+                    <Link href={m.lien} className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
                       {t(m.quoi)}
                     </Link>
                   ) : (
-                    <strong>{t(m.quoi)}</strong>
+                    t(m.quoi)
                   )}
-                  <span className="block">{t(m.ou)}</span>
-                </li>
-              ))}
-            </ul>
-          </Row>
-        ) : null}
-
-        <Row label={t(ui.home.projects)} line>
-          <ul className="space-y-7">
-            {featured.map((p) => (
-              <li key={p.slug}>
-                <strong>{t(p.titre)}</strong> <span>({p.annee})</span>
-                <span className="block">{t(p.resultat)}.</span>
-                <Link href={`/projets/${p.slug}`} className="a mt-1 inline-block">
-                  {t(ui.home.seeProject)}
-                </Link>
+                </p>
+                <p className="mt-1.5 text-[0.9375rem] leading-snug text-white/85">{t(m.ou)}</p>
               </li>
             ))}
           </ul>
-          <div className="pt-4">
-            <Link href="/projets" className="btn btn-accent">
-              {t(ui.home.allProjects)}
-            </Link>
-          </div>
-        </Row>
+        </Band>
+      ) : null}
 
-        {latest ? (
-          <Row label={t(ui.home.revue)} line>
-            <p>
-              <strong>{latest.titre}</strong> <span>({latest.dateLabel})</span>
-              {lang === "en" ? <span className="ml-2 text-sm">{t(ui.revue.frenchOnly)}</span> : null}
-            </p>
-            <p>{latest.resume}</p>
-            <p className="flex flex-wrap gap-x-6 gap-y-2">
-              <Link href={`/revue/${latest.slug}`} className="a">
+      <Band
+        title={t(ui.home.projects)}
+        more={
+          <Link href="/projets" className="a">
+            {t(ui.home.allProjects)} ({projets.length})
+          </Link>
+        }
+      >
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((p) => (
+            <li key={p.slug}>
+              <ProjectCard p={p} />
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      {latest ? (
+        <Band
+          title={t(ui.home.revue)}
+          tone="grey"
+          more={
+            notes.length > 1 ? (
+              <Link href="/revue" className="a">
+                {t(ui.home.allNotes)}
+              </Link>
+            ) : null
+          }
+        >
+          <Link href={`/revue/${latest.slug}`} className="card group grid! gap-8 p-0! md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="flex flex-col p-6 md:p-10">
+              <p className="text-[0.875rem] font-semibold text-accent">
+                {latest.dateLabel}
+                {lang === "en" ? ` (${t(ui.revue.frenchOnly)})` : ""}
+              </p>
+              <h3 className="mt-3 text-[1.625rem] font-bold leading-tight text-ink transition-colors duration-200 group-hover:text-accent md:text-[2rem]">
+                {latest.titre}
+              </h3>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-body">{latest.resume}</p>
+              <p className="mt-auto pt-6 font-bold text-accent">
                 {t(ui.home.readNote)}
-              </Link>
-              {notes.length > 1 ? (
-                <Link href="/revue" className="a">
-                  {t(ui.home.allNotes)}
-                </Link>
-              ) : null}
-            </p>
-          </Row>
-        ) : null}
-
-        <Row label={t(ui.home.links)} line>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2">
-            <li>
-              <a className="a" href="https://linkedin.com/in/hamza-benmessaoud" target="_blank" rel="noreferrer noopener">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a className="a" href="mailto:hamza.ben-messaoud@hec.ca">
-                hamza.ben-messaoud@hec.ca
-              </a>
-            </li>
-            <li>
-              <Link className="a" href="/cv">
-                {t(ui.apropos.cvLink)}
-              </Link>
-            </li>
-          </ul>
-        </Row>
-      </Rows>
+                <span className="ml-3 font-normal text-grey">
+                  {latest.minutes} {t(ui.revue.minutes)}
+                </span>
+              </p>
+            </div>
+            {latest.image ? (
+              <div className="flex items-center justify-center border-t border-line bg-white p-6 md:border-l md:border-t-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={latest.image} alt="" className="h-auto w-full max-w-[30rem]" />
+              </div>
+            ) : null}
+          </Link>
+        </Band>
+      ) : null}
     </>
   );
 }

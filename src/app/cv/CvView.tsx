@@ -31,9 +31,9 @@ function CvRow({ label, children, line = false }: { label: string; children: Rea
     <section
       className={`${line ? "border-t border-line pt-12" : ""} print:border-t print:border-[#d4d4d4] print:pt-[5pt]`}
     >
-      <div className="grid gap-x-10 gap-y-3 md:grid-cols-[42%_1fr] print:grid-cols-[1.05in_1fr] print:gap-x-[12pt] print:gap-y-0">
-        <h2 className="row-label print:text-[7.5pt]! print:leading-[1.5]! print:tracking-[0.06em]!">{label}</h2>
-        <div className="row-text print:text-[8.3pt]! print:leading-[1.32]! print:font-normal! print:text-ink!">
+      <div className="grid gap-x-12 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] print:grid-cols-[1.05in_1fr] print:gap-x-[12pt] print:gap-y-0">
+        <h2 className="row-label print:text-[7.5pt]! print:font-bold! print:uppercase print:leading-[1.5]! print:tracking-[0.06em]!">{label}</h2>
+        <div className="row-text print:max-w-none! print:text-[8.3pt]! print:leading-[1.32]! print:font-normal! print:text-ink!">
           {children}
         </div>
       </div>
@@ -123,7 +123,22 @@ export default function CvView() {
   return (
     <div className="cv-sheet">
       <div className="print:hidden">
-        <Hero size="lg">{t(ui.cv.title)}</Hero>
+        <Hero
+          title={t(ui.cv.title)}
+          lead={<p>{t(ui.cv.pdfNote)}</p>}
+          actions={
+            <>
+              <a href={pdf[lang]} download className="btn btn-accent">
+                <Download className="size-4" aria-hidden />
+                {t(ui.cv.download)}
+              </a>
+              <a href={pdf[other]} download className="a inline-flex items-center gap-2 px-2">
+                <FileText className="size-4" aria-hidden />
+                {t(ui.cv.otherLang)}
+              </a>
+            </>
+          }
+        />
       </div>
 
       {/* En-tête imprimé : remplace le bandeau et la navigation du site. */}
@@ -134,24 +149,8 @@ export default function CvView() {
         </p>
       </header>
 
-      <div className={`${WRAP} flex flex-col gap-14 pt-14 md:gap-16 md:pt-20 print:max-w-none print:gap-[6pt] print:p-0`}>
-        <div className="print:hidden">
-          <CvRow label={t(ui.cv.pdf)}>
-            <p>{t(ui.cv.pdfNote)}</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a href={pdf[lang]} download className="btn btn-accent">
-                <Download className="size-4" aria-hidden />
-                {t(ui.cv.download)}
-              </a>
-              <a href={pdf[other]} download className="a inline-flex items-center gap-2 text-[1rem]">
-                <FileText className="size-4" aria-hidden />
-                {t(ui.cv.otherLang)}
-              </a>
-            </div>
-          </CvRow>
-        </div>
-
-        <CvRow label={t(ui.cv.profil)} line>
+      <div className={`${WRAP} flex flex-col gap-14 pb-20 pt-14 md:gap-16 md:pb-28 md:pt-20 print:max-w-none print:gap-[6pt] print:p-0`}>
+        <CvRow label={t(ui.cv.profil)}>
           <p>{t(profil)}</p>
         </CvRow>
 

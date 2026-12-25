@@ -9,10 +9,13 @@
  */
 
 @theme inline {
-  --color-ink: #2f2f2f;
-  --color-grey: #6b6b6b;
+  --color-ink: #262626;
+  --color-body: #3b3b3b;
+  --color-grey: #636363;
   --color-hero: #f1f1f1;
-  --color-line: #e6e6e6;
+  --color-line: #e2e2e2;
+  --color-tint: #eef1ff;
+  --color-night: #1f2023;
   --color-accent: #224afa;
   --color-accent-hover: #1a37c4;
   --font-sans: var(--font-open-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -50,16 +53,19 @@ li {
   *::after {
     transition-duration: 0.001ms !important;
     animation-duration: 0.001ms !important;
+  }  .card:hover {
+    transform: none;
   }
 }
 
 @layer components {
   /* Texte des rangées : gris, demi-gras, comme Yourfolio */
   .row-text {
+    max-width: 46rem;
     font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.6;
-    color: var(--color-grey);
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--color-body);
   }
   @media (min-width: 768px) {
     .row-text {
@@ -75,16 +81,15 @@ li {
     margin-top: 0.9em;
   }
   .row-label {
-    font-size: 0.9375rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
     color: var(--color-ink);
   }
   @media (min-width: 768px) {
     .row-label {
-      font-size: 1rem;
+      font-size: 1.375rem;
     }
   }
 
@@ -136,12 +141,87 @@ li {
   .nav-a {
     font-size: 1.0625rem;
     font-weight: 600;
-    color: #8a8a8a;
-    transition: color 400ms ease;
-  }
-  .nav-a:hover,
-  .nav-a[aria-current="page"] {
     color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+    text-decoration-color: transparent;
+    transition:
+      color 200ms ease,
+      text-decoration-color 200ms ease;
+  }
+  .nav-a:hover {
+    color: var(--color-accent);
+  }
+  .nav-a[aria-current="page"] {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+
+  .btn-sm {
+    padding: 0.6rem 1rem;
+    font-size: 0.9375rem;
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--color-accent);
+  }
+  .btn-light:hover {
+    background: var(--color-tint);
+  }
+  .btn-ghost {
+    border: 2px solid rgb(255 255 255 / 0.7);
+    color: #fff;
+    padding: calc(0.85rem - 2px) calc(1.6rem - 2px);
+  }
+  .btn-ghost:hover {
+    background: #fff;
+    color: var(--color-night);
+  }
+
+  /* Carte cliquable : projets, notes */
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    padding: 1.5rem;
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -14px rgb(34 74 250 / 0.45);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
   }
 
   .dash > li {
@@ -165,7 +245,7 @@ li {
 .prose-revue {
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: #4a4a4a;
+  color: var(--color-body);
 }
 .prose-revue > * + * {
   margin-top: 1.2em;

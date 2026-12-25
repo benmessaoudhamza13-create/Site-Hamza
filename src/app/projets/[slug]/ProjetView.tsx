@@ -15,14 +15,34 @@ export default function ProjetView({ slug, nextSlug }: { slug: string; nextSlug:
 
   return (
     <>
-      <Hero size="lg">{t(p.titre)}.</Hero>
+      <Hero
+        compact
+        title={t(p.titre)}
+        lead={
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-semibold text-accent">{t(ui.cat[p.categorie])}</span>
+            <span>
+              {t(p.cadre)}
+              {p.annee ? `, ${p.annee}` : ""}
+            </span>
+            {p.statut === "En cours" ? (
+              <span className="bg-tint px-2 py-0.5 text-[0.8125rem] font-bold text-accent">{t(ui.status.current)}</span>
+            ) : null}
+          </p>
+        }
+        aside={
+          p.chiffre ? (
+            <div className="border-l-4 border-accent bg-white px-6 py-5">
+              <p className="text-[2.5rem] font-bold leading-none tracking-[-0.02em] text-ink tabular-nums">{t(p.chiffre.valeur)}</p>
+              <p className="mt-2 text-[0.9375rem] leading-snug text-grey">{t(p.chiffre.legende)}</p>
+            </div>
+          ) : undefined
+        }
+      />
 
       <Rows>
         <Row label={t(ui.projets.context)}>
           <p>{t(p.periode)}</p>
-          {p.statut === "En cours" ? (
-            <p className="text-[0.8125rem] font-bold uppercase tracking-wide text-accent">{t(ui.status.current)}</p>
-          ) : null}
         </Row>
 
         <Row label={t(ui.projets.result)}>

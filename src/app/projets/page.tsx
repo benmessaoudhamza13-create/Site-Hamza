@@ -1,37 +1,31 @@
 "use client";
 
-import { useEffect } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { categories, projets, type Projet } from "@/data/projets";
+import { categories, projets, type Categorie } from "@/data/projets";
 import { useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
-import { Hero, Row, Rows } from "@/components/blocks";
+import { Hero } from "@/components/blocks";
+import ProjectCard from "@/components/ProjectCard";
+import { WRAP } from "@/lib/layout";
 
-const ongoing = projets.filter((p) => p.statut === "En cours");
-const done = projets.filter((p) => p.statut !== "En cours");
+type Filtre = "tous" | "en-cours" | Categorie;
 
-function Item({ p }: { p: Projet }) {
-  const t = useT();
-  return (
-    <li>
-      <Link href={`/projets/${p.slug}`} className="a">
-        {t(p.titre)}
-      </Link>
-      <span className="block">
-        {t(p.resultat)}.{" "}
-        <span className="text-[#8a8a8a]">
-          {t(p.cadre)}
-          {p.annee ? `, ${p.annee}` : ""}
-        </span>
-      </span>
-    </li>
-  );
-}
+/* En cours d'abord, puis l'ordre des catégories, puis le plus récent. */
+const ordre = [...projets].sort((a, b) => {
+  const ea = a.statut === "En cours" ? 0 : 1;
+  const eb = b.statut === "En cours" ? 0 : 1;
+  if (ea !== eb) return ea - eb;
+  const ca = categories.indexOf(a.categorie);
+  const cb = categories.indexOf(b.categorie);
+  if (ca !== cb) return ca - cb;
+  return (b.annee || "0").localeCompare(a.annee || "0");
+});
 
 export default function ProjetsPage() {
   const t = useT();
   const router = useRouter();
+  const [filtre, setFiltre] = useState<Filtre>("tous");
 
   // Anciennes adresses du type /projets#slug : redirige vers la page du projet.
   useEffect(() => {
@@ -39,39 +33,42 @@ export default function ProjetsPage() {
     if (hash && projets.some((p) => p.slug === hash)) router.replace(`/projets/${hash}`);
   }, [router]);
 
+  const filtres: { id: Filtre; label: string; n: number }[] = [
+    { id: "tous" as Filtre, label: t(ui.projets.all), n: projets.length },
+    { id: "en-cours" as Filtre, label: t(ui.projets.ongoing), n: projets.filter((p) => p.statut === "En cours").length },
+    ...categories.map((c): { id: Filtre; label: string; n: number } => ({
+      id: c,
+      label: t(ui.cat[c]),
+      n: projets.filter((p) => p.categorie === c).length,
+    })),
+  ].filter((f) => f.n > 0);
+
+  const liste = ordre.filter((p) =>
+    filtre === "tous" ? true : filtre === "en-cours" ? p.statut === "En cours" : p.categorie === filtre,
+  );
+
   return (
     <>
-      <Hero size="lg">{t(ui.projets.title)}</Hero>
+      <Hero title={t(ui.projets.title)} lead={<p>{t(ui.projets.about)}</p>} />
 
-      <Rows>
-        <Row label={t(ui.projets.aboutLabel)}>
-          <p>{t(ui.projets.about)}</p>
-        </Row>
+      <div className={`${WRAP} pb-20 pt-10 md:pb-28 md:pt-14`}>
+        <div role="group" aria-label={t(ui.projets.filter)} className="flex flex-wrap gap-2">
+          {filtres.map((f) => (
+            <button key={f.id} type="button" className="chip" aria-pressed={filtre === f.id} onClick={() => setFiltre(f.id)}>
+              {f.label}
+              <span className="text-[0.8125rem] opacity-70">{f.n}</span>
+            </button>
+          ))}
+        </div>
 
-        {ongoing.length ? (
-          <Row label={t(ui.projets.ongoing)} line>
-            <ul className="space-y-6">
-              {ongoing.map((p) => (
-                <Item key={p.slug} p={p} />
-              ))}
-            </ul>
-          </Row>
-        ) : null}
-
-        {categories.map((c, i) => {
-          const list = done.filter((p) => p.categorie === c);
-          if (!list.length) return null;
-          return (
-            <Row key={c} label={t(ui.cat[c])} line={i === 0}>
-              <ul className="space-y-6">
-                {list.map((p) => (
-                  <Item key={p.slug} p={p} />
-                ))}
-              </ul>
-            </Row>
-          );
-        })}
-      </Rows>
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          {liste.map((p) => (
+            <li key={p.slug}>
+              <ProjectCard p={p} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
 }

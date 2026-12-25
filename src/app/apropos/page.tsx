@@ -16,9 +16,7 @@ export default function AProposPage() {
 
   return (
     <>
-      <Hero skyline size="lg">
-        {t(ui.apropos.title)}
-      </Hero>
+      <Hero title={t(ui.apropos.title)} lead={<p>{t(ui.apropos.lead)}</p>} />
 
       <Rows>
         <Row label={t(ui.apropos.formation)}>

@@ -50,17 +50,12 @@ export default function RevueArticle({
 
   return (
     <article>
-      <Hero size="lg">
-        {note.titre}
-        {note.sousTitre ? (
-          <span className="mt-4 block text-[1.25rem] font-semibold leading-snug text-grey md:text-[1.5rem]">{note.sousTitre}</span>
-        ) : null}
-      </Hero>
+      <Hero compact title={note.titre} lead={note.sousTitre ? <p>{note.sousTitre}</p> : undefined} />
 
-      <div className={`${WRAP} pt-14 md:pt-20`}>
-        <div className="grid gap-x-10 gap-y-8 md:grid-cols-[42%_1fr]">
+      <div className={`${WRAP} pb-20 pt-14 md:pb-28 md:pt-20`}>
+        <div className="grid gap-x-12 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)]">
           <aside className="row-text space-y-2 text-[1rem] md:sticky md:top-32 md:self-start">
-            <p className="row-label">{note.dateLabel}</p>
+            <p className="font-bold text-ink">{note.dateLabel}</p>
             <p>
               {t(ui.revue.by)} <strong>Hamza Benmessaoud</strong>
             </p>

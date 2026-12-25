@@ -15,6 +15,8 @@ export type Projet = {
   periode: L;
   categorie: Categorie;
   resultat: L;
+  /** Le chiffre qui résume le projet, affiché en grand sur sa carte. */
+  chiffre?: { valeur: L; legende: L };
   description: L;
   details: L<string[]>;
   methodes: L<string[]>;
@@ -49,6 +51,10 @@ export const projets: Projet[] = [
     resultat: {
       fr: "3 facteurs expliquent 86,9 % de la variance de 5 devises (2004 à 2023)",
       en: "3 factors explain 86.9% of the variance of 5 currencies (2004 to 2023)",
+    },
+    chiffre: {
+      valeur: { fr: "86,9 %", en: "86.9%" },
+      legende: { fr: "de la variance de 5 devises expliquée par 3 facteurs", en: "of the variance of 5 currencies explained by 3 factors" },
     },
     description: {
       fr: "Un modèle de risque de change construit par ACP, cadré comme un mandat pour une société de gestion exposée aux devises : d’où vient le risque, et comment le mesurer.",
@@ -91,6 +97,10 @@ export const projets: Projet[] = [
     resultat: {
       fr: "R² ajusté de 0,639 sur 179 observations mensuelles (2010 à 2024)",
       en: "Adjusted R² of 0.639 over 179 monthly observations (2010 to 2024)",
+    },
+    chiffre: {
+      valeur: { fr: "0,639", en: "0.639" },
+      legende: { fr: "de R² ajusté sur 179 observations mensuelles", en: "adjusted R² over 179 monthly observations" },
     },
     description: {
       fr: "Le Canada est-il vraiment une pétro-devise ? Régression multiple sur données FRED pour isoler l’effet propre du pétrole sur le CAD/USD, une fois le dollar américain et l’appétit pour le risque contrôlés.",
@@ -137,6 +147,10 @@ export const projets: Projet[] = [
       fr: "Alpha de 3 % sur la poche actions internationales et placements alternatifs (résultat d’équipe)",
       en: "3% alpha on the international equities and alternatives sleeve (team result)",
     },
+    chiffre: {
+      valeur: { fr: "+3 %", en: "+3%" },
+      legende: { fr: "d’alpha en équipe sur la poche internationale et alternative", en: "team alpha on the international and alternatives sleeve" },
+    },
     description: {
       fr: "Gestion en équipe d’un portefeuille multi-actifs simulé, avec une gouvernance du risque explicite. J’étais responsable de l’allocation aux marchés émergents et de la gouvernance de l’équipe.",
       en: "Team management of a simulated multi-asset portfolio with explicit risk governance. I was responsible for the emerging markets allocation and the team’s governance.",
@@ -180,6 +194,10 @@ export const projets: Projet[] = [
       fr: "32,18 % par an contre 21,86 % pour le S&P 500, mais une VaR à 1 % de -8,21 % contre -5,22 %",
       en: "32.18% a year against 21.86% for the S&P 500, but a 1% VaR of -8.21% against -5.22%",
     },
+    chiffre: {
+      valeur: { fr: "32,18 %", en: "32.18%" },
+      legende: { fr: "par an, mais une VaR à 1 % de -8,21 %", en: "a year, but a 1% VaR of -8.21%" },
+    },
     description: {
       fr: "Un portefeuille synthétique qui réplique le comportement collectif des utilisateurs de Robinhood, comparé au S&P 500 en rendement et en risque de queue, puis un test : le short squeeze de GameStop était-il prévisible ?",
       en: "A synthetic portfolio replicating the collective behaviour of Robinhood users, compared with the S&P 500 on returns and tail risk, then a test: was the GameStop short squeeze predictable?",
@@ -221,6 +239,10 @@ export const projets: Projet[] = [
     resultat: {
       fr: "Valeur intrinsèque de 1,00 $ contre 3,68 $ au marché",
       en: "Intrinsic value of $1.00 against $3.68 in the market",
+    },
+    chiffre: {
+      valeur: { fr: "1,00 $", en: "$1.00" },
+      legende: { fr: "de valeur intrinsèque, contre 3,68 $ au marché", en: "intrinsic value, against $3.68 in the market" },
     },
     description: {
       fr: "Évaluation de l’action par actualisation des flux disponibles aux actionnaires, sur un modèle de croissance en 3 phases, après une analyse du secteur (cybersécurité, IoT) et de l’entreprise.",
@@ -264,6 +286,10 @@ export const projets: Projet[] = [
       fr: "2e place. Cible de 210,19 $ contre 188,42 $ au marché",
       en: "2nd place. Target of $210.19 against $188.42 in the market",
     },
+    chiffre: {
+      valeur: { fr: "2e place", en: "2nd place" },
+      legende: { fr: "cible de 210,19 $ contre 188,42 $ au marché", en: "target of $210.19 against $188.42 in the market" },
+    },
     description: {
       fr: "Une thèse d’achat qui tient sur deux piliers : l’expansion de Dollarcity en Amérique latine et une performance ESG solide face aux concurrents. Défendue devant un jury de professionnels.",
       en: "A buy thesis resting on two pillars: Dollarcity’s expansion in Latin America and solid ESG performance against peers. Defended before a jury of professionals.",
@@ -305,6 +331,10 @@ export const projets: Projet[] = [
       fr: "En Alberta, la part du revenu du top 0,1 % passe de 9,4 % à 4,0 % entre 2015 et 2020",
       en: "In Alberta, the top 0.1% income share falls from 9.4% to 4.0% between 2015 and 2020",
     },
+    chiffre: {
+      valeur: { fr: "9,4 → 4,0 %", en: "9.4 → 4.0%" },
+      legende: { fr: "part du revenu du top 0,1 % en Alberta, de 2015 à 2020", en: "top 0.1% income share in Alberta, 2015 to 2020" },
+    },
     description: {
       fr: "Les hausses des taux d’imposition sur les hauts revenus ont-elles réduit les inégalités entre 2010 et 2020 ? Comparaison de trois provinces, des barèmes marginaux jusqu’aux parts de revenu des plus riches.",
       en: "Did higher tax rates on top incomes reduce inequality between 2010 and 2020? A comparison of three provinces, from marginal tax schedules to the income shares of the richest.",
@@ -344,6 +374,10 @@ export const projets: Projet[] = [
     resultat: {
       fr: "Rendement privé de 9,6 % par an pour un baccalauréat",
       en: "Private return of 9.6% a year for a bachelor’s degree",
+    },
+    chiffre: {
+      valeur: { fr: "9,6 %", en: "9.6%" },
+      legende: { fr: "de rendement privé par an pour un baccalauréat", en: "private return a year for a bachelor’s degree" },
     },
     description: {
       fr: "Un modèle de capital humain appliqué au financement des universités québécoises : ce que rapporte un diplôme, et quelle part des coûts les étudiants devraient payer.",

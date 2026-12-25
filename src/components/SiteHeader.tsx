@@ -38,7 +38,6 @@ export default function SiteHeader() {
     { href: "/projets", label: t(ui.nav.projets) },
     { href: "/revue", label: t(ui.nav.revue) },
     { href: "/contact", label: t(ui.nav.contact) },
-    { href: "/cv", label: t(ui.nav.cv) },
   ];
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -52,12 +51,21 @@ export default function SiteHeader() {
         </li>
       ))}
       <li>
+        <Link
+          href="/cv"
+          className="btn btn-accent btn-sm"
+          aria-current={isActive("/cv") ? "page" : undefined}
+        >
+          {t(ui.nav.cv)}
+        </Link>
+      </li>
+      <li>
         <button
           type="button"
           onClick={() => setLang(lang === "fr" ? "en" : "fr")}
           aria-label={t(ui.nav.switchTo)}
           lang={lang === "fr" ? "en" : "fr"}
-          className="nav-a border-2 border-current px-2 py-0.5 text-[0.875rem]"
+          className="nav-a border border-[#bdbdbd] px-2 py-1 text-[0.875rem] no-underline! hover:border-accent"
         >
           {t(ui.nav.other)}
         </button>
