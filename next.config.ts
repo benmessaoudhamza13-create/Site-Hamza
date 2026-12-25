@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/macro", destination: "/revue", permanent: true },
       { source: "/macro/:slug", destination: "/revue/:slug", permanent: true },
+      // Les anciens CV en PDF (septembre 2026) mènent maintenant à la page CV.
+      { source: "/documents/Hamza_CV_FR.pdf", destination: "/cv", permanent: false },
+      { source: "/documents/Hamza_CV_EN.pdf", destination: "/cv", permanent: false },
     ];
   },
 };

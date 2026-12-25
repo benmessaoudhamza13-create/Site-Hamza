@@ -38,9 +38,9 @@ export default function SiteHeader() {
     { href: "/projets", label: t(ui.nav.projets) },
     { href: "/revue", label: t(ui.nav.revue) },
     { href: "/contact", label: t(ui.nav.contact) },
+    { href: "/cv", label: t(ui.nav.cv) },
   ];
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const cv = `/documents/Hamza_CV_${lang.toUpperCase()}.pdf`;
 
   const items = (
     <>
@@ -51,11 +51,6 @@ export default function SiteHeader() {
           </Link>
         </li>
       ))}
-      <li>
-        <a href={cv} target="_blank" rel="noreferrer noopener" className="nav-a">
-          {t(ui.nav.cv)}
-        </a>
-      </li>
       <li>
         <button
           type="button"
@@ -71,7 +66,7 @@ export default function SiteHeader() {
   );
 
   return (
-    <header className={`sticky top-0 z-40 bg-hero transition-shadow duration-300 ${scrolled ? "shadow-[0_5px_7px_0_rgba(1,1,1,0.1)]" : ""}`}>
+    <header className={`sticky top-0 z-40 bg-hero print:hidden transition-shadow duration-300 ${scrolled ? "shadow-[0_5px_7px_0_rgba(1,1,1,0.1)]" : ""}`}>
       <a
         href="#contenu"
         className="absolute left-2 top-2 -translate-y-24 bg-ink px-3 py-2 text-sm font-semibold text-white focus-visible:translate-y-0"

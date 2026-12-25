@@ -24,10 +24,11 @@ export default function SiteFooter() {
     { href: "/projets", label: t(ui.nav.projets) },
     { href: "/revue", label: t(ui.nav.revue) },
     { href: "/contact", label: t(ui.nav.contact) },
+    { href: "/cv", label: t(ui.nav.cv) },
   ];
 
   return (
-    <footer className="mt-24 bg-hero">
+    <footer className="mt-24 bg-hero print:hidden">
       <div className={`${WRAP} py-12`}>
         <ul className="flex flex-wrap gap-x-8 gap-y-3">
           {links.map((l) => (
@@ -37,11 +38,6 @@ export default function SiteFooter() {
               </Link>
             </li>
           ))}
-          <li>
-            <a href={`/documents/Hamza_CV_${lang.toUpperCase()}.pdf`} target="_blank" rel="noreferrer noopener" className="nav-a">
-              {t(ui.nav.cv)}
-            </a>
-          </li>
         </ul>
         <div className="mt-8 flex flex-col gap-1 border-t border-line pt-6 text-sm font-semibold text-grey sm:flex-row sm:justify-between">
           <p>Hamza Benmessaoud ©</p>

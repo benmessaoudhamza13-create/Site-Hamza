@@ -214,8 +214,8 @@ export const projets: Projet[] = [
     cadre: { fr: "HEC Montréal, B.A.A.", en: "HEC Montréal, B.B.A." },
     vignette: "/vignettes/blackberry-dcf.png",
     periode: {
-      fr: "B.A.A., HEC Montréal. Données de marché au 29 novembre 2024.",
-      en: "B.B.A., HEC Montréal. Market data as of November 29, 2024.",
+      fr: "B.A.A., cours Placements (FINA 20201), automne 2024. Équipe de 4. Données de marché au 29 novembre 2024.",
+      en: "B.B.A., Investments course (FINA 20201), fall 2024. Team of 4. Market data as of November 29, 2024.",
     },
     categorie: "Valorisation",
     resultat: {

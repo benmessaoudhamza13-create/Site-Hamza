@@ -12,7 +12,6 @@ export default function AProposPage() {
   const today = useToday();
   const bnc = statusOf("2027-01-05", "2027-04-30", today);
   const cfa = statusOf("2026-11-19", "2027-02-24", today);
-  const cv = `/documents/Hamza_CV_${lang.toUpperCase()}.pdf`;
   const fr = lang === "fr";
 
   return (
@@ -283,9 +282,9 @@ export default function AProposPage() {
         </Row>
 
         <Row label={t(ui.apropos.cv)} line>
-          <a href={cv} target="_blank" rel="noreferrer noopener" className="btn btn-accent">
+          <Link href="/cv" className="btn btn-accent">
             {t(ui.apropos.cvLink)}
-          </a>
+          </Link>
         </Row>
       </Rows>
     </>

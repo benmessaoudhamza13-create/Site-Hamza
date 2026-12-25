@@ -13,8 +13,8 @@
   --color-grey: #6b6b6b;
   --color-hero: #f1f1f1;
   --color-line: #e6e6e6;
-  --color-accent: #1f4d3f;
-  --color-accent-hover: #143428;
+  --color-accent: #224afa;
+  --color-accent-hover: #1a37c4;
   --font-sans: var(--font-open-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -245,4 +245,29 @@ li {
   padding: 0.5em 0.75em 0.5em 0;
   border-bottom: 1px solid var(--color-line);
   text-align: left;
+}
+
+/* ------------------------------------------------------------------ */
+/* Impression : seule la page CV est pensée pour le papier              */
+/* ------------------------------------------------------------------ */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in 0.55in;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  .cv-sheet .dash > li {
+    padding-left: 0.9em;
+  }
+  .cv-sheet .dash > li::before {
+    top: 0.7em;
+    height: 1px;
+    background: #2f2f2f;
+  }
+  .cv-sheet a {
+    color: inherit;
+  }
 }

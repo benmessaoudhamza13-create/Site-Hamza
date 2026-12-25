@@ -42,7 +42,7 @@ export const ui = {
     competences: l("Compétences", "Skills"),
     extras: l("À côté", "Extras"),
     cv: l("Mon CV", "My résumé"),
-    cvLink: l("Voir mon CV (PDF)", "View my résumé (PDF)"),
+    cvLink: l("Voir mon CV", "View my résumé"),
   },
   projets: {
     title: l("Mes projets.", "My projects."),
@@ -101,6 +101,26 @@ export const ui = {
     location: l("Montréal, Québec", "Montréal, Quebec"),
     copy: l("Copier", "Copy"),
     copied: l("Copiée", "Copied"),
+  },
+  cv: {
+    title: l("Mon CV.", "My résumé."),
+    contact: l("Coordonnées", "Contact"),
+    languages: l("Langues", "Languages"),
+    profil: l("Profil", "Profile"),
+    formation: l("Formation", "Education"),
+    experience: l("Expérience", "Experience"),
+    projets: l("Projets et compétitions", "Projects and competitions"),
+    competences: l("Compétences", "Skills"),
+    implication: l("Implication", "Involvement"),
+    pdf: l("Version PDF", "PDF version"),
+    download: l("Télécharger le PDF", "Download the PDF"),
+    otherLang: l("English version (PDF)", "Version française (PDF)"),
+    pdfNote: l(
+      "La même chose, mise en page sur une feuille pour l’imprimer ou la joindre.",
+      "The same content, laid out on one sheet to print or attach.",
+    ),
+    see: l("Voir le projet", "See the project"),
+    seeNotes: l("Lire la revue", "Read the notes"),
   },
   footer: {
     credit: l(

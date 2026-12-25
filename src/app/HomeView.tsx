@@ -168,9 +168,9 @@ export default function HomeView({ notes }: { notes: NoteMeta[] }) {
               </a>
             </li>
             <li>
-              <a className="a" href={`/documents/Hamza_CV_${lang.toUpperCase()}.pdf`} target="_blank" rel="noreferrer noopener">
+              <Link className="a" href="/cv">
                 {t(ui.apropos.cvLink)}
-              </a>
+              </Link>
             </li>
           </ul>
         </Row>
