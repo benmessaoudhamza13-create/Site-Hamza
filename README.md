@@ -15,8 +15,8 @@ Puis ouvrir http://localhost:3000.
 
 | Pour changer… | Fichier |
 | --- | --- |
-| Le bloc « En ce moment » de l’accueil (dates de début et de fin) | `src/app/HomeView.tsx` |
-| La page À propos (formation, expériences, compétences, à côté) | `src/app/apropos/page.tsx` |
+| L’accueil (À propos, compétences, compétitions et implication) | `src/app/HomeView.tsx`, `src/data/implication.ts` |
+| Expérience et formation (accueil et CV) | `src/data/cv.ts` |
 | Les projets (accueil et page Projets) | `src/data/projets.ts` |
 | Les textes de l’interface, en français et en anglais | `src/i18n/ui.ts` |
 | Une note de la revue macro | un fichier `.md` dans `content/revue/` |
@@ -25,7 +25,7 @@ Puis ouvrir http://localhost:3000.
 
 ### Les statuts datés
 
-Les éléments de « En ce moment » (accueil) et de « Où j’en suis » (À propos) ont une
+Les postes du CV et de l’accueil (`src/data/cv.ts`, champs `debut` et `fin`) ont une
 date de début et de fin au format `AAAA-MM` ou `AAAA-MM-JJ`. Le statut (à venir,
 en cours, terminé) se calcule seul dans le navigateur (`src/lib/dates.ts`) : pas
 besoin de republier le site quand un stage commence ou finit.
@@ -66,12 +66,12 @@ La mise en page imprimée tient sur une page.
 
 ## Design
 
-Mise en page adaptée du thème Hugo [Yourfolio](https://github.com/serg/yourfolio)
-(licence MIT) : bandeau gris `#F1F1F1`, texte `#2F2F2F`, gris `#6B6B6B`, accent
-bleu `#224AFA`, celui du thème (une ligne dans `src/app/globals.css` pour le changer).
-Open Sans auto-hébergée dans `src/fonts`. Chaque page est une suite de rangées
-« libellé à gauche, texte à droite » (`Row` dans `src/components/blocks.tsx`).
-La skyline de Montréal au trait est dans `src/components/Skyline.tsx`.
+Design adapté du portfolio de Dillion Verma ([Magic UI](https://github.com/dillionverma/portfolio),
+licence MIT, avis dans `THIRD_PARTY_NOTICES.md`) : une colonne étroite, des
+animations d’apparition discrètes (`src/components/magicui/`), une barre de
+navigation flottante en bas (`src/components/Navbar.tsx`) et la police Geist.
+À propos et Contact sont des sections de l’accueil ; leurs anciennes adresses y
+redirigent. La photo est `public/avatar.jpg` (recadrée depuis `public/portrait.jpeg`).
 
 ## Mesure d’audience
 

@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { Download, FileText } from "lucide-react";
-import { Hero } from "@/components/blocks";
-import { WRAP } from "@/lib/layout";
+import BlurFade from "@/components/magicui/blur-fade";
 import { statusOf, useToday } from "@/lib/dates";
 import { useLang, useT, type L } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
@@ -29,10 +28,10 @@ import {
 function CvRow({ label, children, line = false }: { label: string; children: React.ReactNode; line?: boolean }) {
   return (
     <section
-      className={`${line ? "border-t border-line pt-12" : ""} print:border-t print:border-[#d4d4d4] print:pt-[5pt]`}
+      className={`${line ? "border-t pt-10" : ""} print:border-t print:border-[#d4d4d4] print:pt-[5pt]`}
     >
-      <div className="grid gap-x-12 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] print:grid-cols-[1.05in_1fr] print:gap-x-[12pt] print:gap-y-0">
-        <h2 className="row-label print:text-[7.5pt]! print:font-bold! print:uppercase print:leading-[1.5]! print:tracking-[0.06em]!">{label}</h2>
+      <div className="grid gap-y-4 print:grid-cols-[1.05in_1fr] print:gap-x-[12pt] print:gap-y-0">
+        <h2 className="row-label text-xl! print:text-[7.5pt]! print:font-bold! print:uppercase print:leading-[1.5]! print:tracking-[0.06em]!">{label}</h2>
         <div className="row-text print:max-w-none! print:text-[8.3pt]! print:leading-[1.32]! print:font-normal! print:text-ink!">
           {children}
         </div>
@@ -122,24 +121,20 @@ export default function CvView() {
 
   return (
     <div className="cv-sheet">
-      <div className="print:hidden">
-        <Hero
-          title={t(ui.cv.title)}
-          lead={<p>{t(ui.cv.pdfNote)}</p>}
-          actions={
-            <>
-              <a href={pdf[lang]} download className="btn btn-accent">
-                <Download className="size-4" aria-hidden />
-                {t(ui.cv.download)}
-              </a>
-              <a href={pdf[other]} download className="a inline-flex items-center gap-2 px-2">
-                <FileText className="size-4" aria-hidden />
-                {t(ui.cv.otherLang)}
-              </a>
-            </>
-          }
-        />
-      </div>
+      <BlurFade delay={0.04} className="print:hidden">
+        <h1 className="text-2xl font-semibold tracking-tight">{t(ui.cv.title)}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(ui.cv.pdfNote)}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <a href={pdf[lang]} download className="btn btn-primary">
+            <Download className="size-4" aria-hidden />
+            {t(ui.cv.download)}
+          </a>
+          <a href={pdf[other]} download className="btn btn-outline">
+            <FileText className="size-4" aria-hidden />
+            {t(ui.cv.otherLang)}
+          </a>
+        </div>
+      </BlurFade>
 
       {/* En-tête imprimé : remplace le bandeau et la navigation du site. */}
       <header className="hidden print:block print:pb-[7pt]">
@@ -149,7 +144,7 @@ export default function CvView() {
         </p>
       </header>
 
-      <div className={`${WRAP} flex flex-col gap-14 pb-20 pt-14 md:gap-16 md:pb-28 md:pt-20 print:max-w-none print:gap-[6pt] print:p-0`}>
+      <div className="mt-12 flex flex-col gap-12 print:mt-0 print:max-w-none print:gap-[6pt] print:p-0">
         <CvRow label={t(ui.cv.profil)}>
           <p>{t(profil)}</p>
         </CvRow>

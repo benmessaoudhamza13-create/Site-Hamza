@@ -6,8 +6,7 @@ import { ArrowLeft, FileDown } from "lucide-react";
 import type { Note } from "@/lib/revue";
 import { useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
-import { Hero } from "@/components/blocks";
-import { WRAP } from "@/lib/layout";
+import BlurFade from "@/components/magicui/blur-fade";
 
 type Neighbour = { slug: string; titre: string } | undefined;
 
@@ -49,61 +48,55 @@ export default function RevueArticle({
   const t = useT();
 
   return (
-    <article>
-      <Hero compact title={note.titre} lead={note.sousTitre ? <p>{note.sousTitre}</p> : undefined} />
-
-      <div className={`${WRAP} pb-20 pt-14 md:pb-28 md:pt-20`}>
-        <div className="grid gap-x-12 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)]">
-          <aside className="row-text space-y-2 text-[1rem] md:sticky md:top-32 md:self-start">
-            <p className="font-bold text-ink">{note.dateLabel}</p>
-            <p>
-              {t(ui.revue.by)} <strong>Hamza Benmessaoud</strong>
-            </p>
-            <p>
-              {note.minutes} {t(ui.revue.minutes)}
-            </p>
-            {note.pdf ? (
-              <p className="pt-2">
-                <a href={note.pdf} download className="a inline-flex items-center gap-2">
-                  <FileDown aria-hidden className="h-4 w-4" strokeWidth={2} />
-                  {t(ui.revue.download)}
-                </a>
-              </p>
-            ) : null}
-            <p className="pt-2">
-              <Link href="/revue" className="a inline-flex items-center gap-2">
-                <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={2.5} />
-                {t(ui.revue.back)}
-              </Link>
-            </p>
-          </aside>
-
-          <div className="prose-revue max-w-[40rem]">
-            <ReactMarkdown components={components}>{note.body}</ReactMarkdown>
-          </div>
+    <article className="flex flex-col gap-10">
+      <BlurFade delay={0.04}>
+        <Link href="/revue" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+          <ArrowLeft className="size-4" aria-hidden />
+          {t(ui.revue.back)}
+        </Link>
+        <h1 className="mt-6 text-3xl font-semibold leading-tight tracking-tighter sm:text-4xl">{note.titre}</h1>
+        {note.sousTitre ? <p className="mt-3 text-lg text-muted-foreground">{note.sousTitre}</p> : null}
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+          <span>{note.dateLabel}</span>
+          <span>
+            {t(ui.revue.by)} <span className="font-medium text-foreground">Hamza Benmessaoud</span>
+          </span>
+          <span>
+            {note.minutes} {t(ui.revue.minutes)}
+          </span>
+          {note.pdf ? (
+            <a href={note.pdf} download className="a inline-flex items-center gap-1.5">
+              <FileDown aria-hidden className="size-4" />
+              {t(ui.revue.download)}
+            </a>
+          ) : null}
         </div>
+      </BlurFade>
 
-        {newer || older ? (
-          <nav className="mt-16 grid gap-6 border-t border-line pt-10 md:grid-cols-[42%_1fr] md:gap-x-10" aria-label={t(ui.revue.back)}>
-            <div>
-              {older ? (
-                <Link href={`/revue/${older.slug}`} className="group block">
-                  <span className="row-label block">{t(ui.revue.previous)}</span>
-                  <span className="row-text block group-hover:text-accent">{older.titre}</span>
-                </Link>
-              ) : null}
-            </div>
-            <div>
-              {newer ? (
-                <Link href={`/revue/${newer.slug}`} className="group block">
-                  <span className="row-label block">{t(ui.revue.next)}</span>
-                  <span className="row-text block group-hover:text-accent">{newer.titre}</span>
-                </Link>
-              ) : null}
-            </div>
-          </nav>
-        ) : null}
-      </div>
+      <BlurFade delay={0.08}>
+        <div className="prose-revue">
+          <ReactMarkdown components={components}>{note.body}</ReactMarkdown>
+        </div>
+      </BlurFade>
+
+      {newer || older ? (
+        <nav className="grid gap-3 sm:grid-cols-2" aria-label={t(ui.revue.back)}>
+          {older ? (
+            <Link href={`/revue/${older.slug}`} className="rounded-xl border p-5 transition-all hover:ring-2 hover:ring-muted">
+              <span className="block text-xs text-muted-foreground">{t(ui.revue.previous)}</span>
+              <span className="mt-1 block font-semibold">{older.titre}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {newer ? (
+            <Link href={`/revue/${newer.slug}`} className="rounded-xl border p-5 text-right transition-all hover:ring-2 hover:ring-muted">
+              <span className="block text-xs text-muted-foreground">{t(ui.revue.next)}</span>
+              <span className="mt-1 block font-semibold">{newer.titre}</span>
+            </Link>
+          ) : null}
+        </nav>
+      ) : null}
     </article>
   );
 }

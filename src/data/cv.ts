@@ -15,6 +15,8 @@ export type Entree = {
   debut?: string;
   fin?: string;
   lien?: string;
+  /** Sigle affiché dans la pastille ronde de l’accueil (TCC, BNC, HEC…). */
+  sigle?: string;
   points?: L<string[]>;
 };
 
@@ -40,6 +42,7 @@ export const profil: L = {
 export const formation: Entree[] = [
   {
     titre: { fr: "M.Sc. Finance de marché", en: "M.Sc. Market Finance" },
+    sigle: "HEC",
     lieu: { fr: "HEC Montréal", en: "HEC Montréal" },
     periode: { fr: "Fin prévue déc. 2027", en: "Expected Dec. 2027" },
     points: {
@@ -61,6 +64,7 @@ export const formation: Entree[] = [
       en: "B.B.A., Finance & Applied Economics",
     },
     lieu: { fr: "HEC Montréal", en: "HEC Montréal" },
+    sigle: "HEC",
     periode: { fr: "2025", en: "2025" },
     points: {
       fr: [
@@ -78,6 +82,7 @@ export const formation: Entree[] = [
 export const experience: Entree[] = [
   {
     titre: { fr: "Stagiaire, Répartition d’actifs", en: "Intern, Asset Allocation" },
+    sigle: "TCC",
     lieu: { fr: "Trans-Canada Capital", en: "Trans-Canada Capital" },
     periode: { fr: "Été 2027", en: "Summer 2027" },
     debut: "2027-05-03",
@@ -89,12 +94,14 @@ export const experience: Entree[] = [
       en: "Intern, Capital Markets and Treasury Risk Management",
     },
     lieu: { fr: "Banque Nationale du Canada", en: "National Bank of Canada" },
+    sigle: "BNC",
     periode: { fr: "Hiver 2027", en: "Winter 2027" },
     debut: "2027-01-05",
     fin: "2027-04-30",
   },
   {
     titre: { fr: "Analyste économique, Allocation d’actif", en: "Economic Analyst, Asset Allocation" },
+    sigle: "BNI",
     lieu: { fr: "Fonds BNI-HEC Montréal", en: "Fonds BNI-HEC Montréal" },
     periode: { fr: "Automne 2026 – Présent", en: "Fall 2026 – Present" },
     points: {
@@ -112,6 +119,7 @@ export const experience: Entree[] = [
       en: "Teaching Assistant, Options and Futures (FINA 20210)",
     },
     lieu: { fr: "HEC Montréal", en: "HEC Montréal" },
+    sigle: "HEC",
     periode: { fr: "Automne 2026", en: "Fall 2026" },
     points: {
       fr: [
@@ -128,6 +136,7 @@ export const experience: Entree[] = [
       en: "NBFWM Internship Program, Wealth Management",
     },
     lieu: { fr: "Banque Nationale du Canada", en: "National Bank of Canada" },
+    sigle: "BNC",
     periode: { fr: "Été 2025 – Mai 2026", en: "Summer 2025 – May 2026" },
     points: {
       fr: [

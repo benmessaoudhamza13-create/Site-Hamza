@@ -4,48 +4,48 @@ import Link from "next/link";
 import type { NoteMeta } from "@/lib/revue";
 import { useLang, useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
-import { Hero } from "@/components/blocks";
-import { WRAP } from "@/lib/layout";
+import { ChevronRight } from "lucide-react";
+import BlurFade from "@/components/magicui/blur-fade";
 
 export default function RevueIndex({ notes }: { notes: NoteMeta[] }) {
   const t = useT();
   const { lang } = useLang();
 
   return (
-    <>
-      <Hero title={t(ui.revue.title)} lead={<p>{t(ui.revue.about)}</p>} />
+    <section>
+      <BlurFade delay={0.04}>
+        <h1 className="mb-2 text-2xl font-semibold tracking-tight">
+          {t(ui.revue.title)}{" "}
+          <span className="ml-1 rounded-md border bg-card px-2 py-1 text-sm font-normal text-muted-foreground">
+            {notes.length} {notes.length > 1 ? t(ui.revue.notes) : t(ui.revue.note)}
+          </span>
+        </h1>
+        <p className="mb-8 text-sm leading-relaxed text-muted-foreground">{t(ui.revue.about)}</p>
+      </BlurFade>
 
-      <div className={`${WRAP} pb-20 pt-10 md:pb-28 md:pt-14`}>
-        <ul className="grid gap-6">
-          {notes.map((n) => (
-            <li key={n.slug}>
-              <Link href={`/revue/${n.slug}`} className="card group grid! gap-0 p-0! md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-                <div className="flex flex-col p-6 md:p-10">
-                  <p className="text-[0.875rem] font-semibold text-accent">{n.dateLabel}</p>
-                  <h2 className="mt-3 text-[1.625rem] font-bold leading-tight text-ink transition-colors duration-200 group-hover:text-accent md:text-[2rem]">
-                    {n.titre}
-                  </h2>
-                  {n.sousTitre ? <p className="mt-2 text-[1.0625rem] font-semibold text-grey">{n.sousTitre}</p> : null}
-                  <p className="mt-4 text-[1.0625rem] leading-relaxed text-body">{n.resume}</p>
-                  <p className="mt-auto pt-6 font-bold text-accent">
-                    {t(ui.revue.read)}
-                    <span className="ml-3 font-normal text-grey">
-                      {n.minutes} {t(ui.revue.minutes)}
-                      {lang === "en" ? " (in French)" : ""}
-                    </span>
-                  </p>
-                </div>
-                {n.image ? (
-                  <div className="flex items-center justify-center border-t border-line p-6 md:border-l md:border-t-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={n.image} alt="" className="h-auto w-full max-w-[28rem]" />
-                  </div>
-                ) : null}
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="flex flex-col gap-5">
+        {notes.map((n, i) => (
+          <BlurFade key={n.slug} delay={0.08 + i * 0.05}>
+            <Link href={`/revue/${n.slug}`} className="group flex items-start gap-x-2">
+              <span className="mt-[5px] font-mono text-xs font-medium tabular-nums">{String(i + 1).padStart(2, "0")}.</span>
+              <div className="flex flex-1 flex-col gap-y-2">
+                <p className="text-lg font-medium tracking-tight">
+                  {n.titre}
+                  <ChevronRight
+                    className="ml-1 inline-block size-4 -translate-x-2 stroke-3 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                    aria-hidden
+                  />
+                </p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{n.resume}</p>
+                <p className="text-xs text-muted-foreground">
+                  {n.dateLabel}, {n.minutes} {t(ui.revue.minutes)}
+                  {lang === "en" ? " (in French)" : ""}
+                </p>
+              </div>
+            </Link>
+          </BlurFade>
+        ))}
       </div>
-    </>
+    </section>
   );
 }

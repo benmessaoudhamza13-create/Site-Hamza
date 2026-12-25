@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import { categories, projets, type Categorie } from "@/data/projets";
 import { useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
-import { Hero } from "@/components/blocks";
+import BlurFade from "@/components/magicui/blur-fade";
 import ProjectCard from "@/components/ProjectCard";
-import { WRAP } from "@/lib/layout";
 
 type Filtre = "tous" | "en-cours" | Categorie;
 
@@ -48,27 +47,35 @@ export default function ProjetsPage() {
   );
 
   return (
-    <>
-      <Hero title={t(ui.projets.title)} lead={<p>{t(ui.projets.about)}</p>} />
+    <section>
+      <BlurFade delay={0.04}>
+        <h1 className="mb-2 text-2xl font-semibold tracking-tight">
+          {t(ui.projets.title)}{" "}
+          <span className="ml-1 rounded-md border bg-card px-2 py-1 text-sm font-normal text-muted-foreground">{projets.length}</span>
+        </h1>
+        <p className="mb-8 text-sm leading-relaxed text-muted-foreground">{t(ui.projets.about)}</p>
+      </BlurFade>
 
-      <div className={`${WRAP} pb-20 pt-10 md:pb-28 md:pt-14`}>
+      <BlurFade delay={0.08}>
         <div role="group" aria-label={t(ui.projets.filter)} className="flex flex-wrap gap-2">
           {filtres.map((f) => (
             <button key={f.id} type="button" className="chip" aria-pressed={filtre === f.id} onClick={() => setFiltre(f.id)}>
               {f.label}
-              <span className="text-[0.8125rem] opacity-70">{f.n}</span>
+              <span className="text-xs opacity-60">{f.n}</span>
             </button>
           ))}
         </div>
+      </BlurFade>
 
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-          {liste.map((p) => (
-            <li key={p.slug}>
+      <ul className="mt-6 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2" aria-live="polite">
+        {liste.map((p, i) => (
+          <li key={p.slug} className="h-full">
+            <BlurFade delay={0.12 + i * 0.04} className="h-full">
               <ProjectCard p={p} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </>
+            </BlurFade>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
