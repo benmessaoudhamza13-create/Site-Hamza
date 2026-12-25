@@ -1,400 +1,206 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------ */
-/* Jetons : papier, encre, vert forêt, ocre pour « aujourd'hui »       */
-/* ------------------------------------------------------------------ */
-:root {
-  --paper: #f6f5f0;
-  --paper-deep: #edebe3;
-  --surface: #fbfaf7;
-  --ink: #17211c;
-  --ink-2: #4a554f;
-  --ink-3: #69726c;
-  --green: #1f4d3f;
-  --green-hover: #143428;
-  --green-tint: #e1e9e3;
-  --past: #a3b2a8;
-  --ochre: #8f5a12;
-  --ochre-line: #b8802a;
-  --rule: #d9d6cb;
-  --rule-strong: #b7b3a6;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
+/*
+ * Mise en page adaptée du thème Hugo « Yourfolio » (Serg et Yara Velichko,
+ * licence MIT, github.com/serg/yourfolio) : bandeau gris clair, logo carré,
+ * grande phrase d'accueil, rangées « libellé à gauche, texte à droite ».
+ * Le gris du texte est assombri par rapport à l'original pour rester lisible
+ * (contraste AA).
+ */
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-green: var(--green);
-  --color-ochre: var(--ochre);
-  --color-rule: var(--rule);
-  --color-rule-strong: var(--rule-strong);
-  --font-serif: var(--font-source-serif);
-  --font-sans: var(--font-franklin);
+  --color-ink: #2f2f2f;
+  --color-grey: #6b6b6b;
+  --color-hero: #f1f1f1;
+  --color-line: #e6e6e6;
+  --color-accent: #1f4d3f;
+  --color-accent-hover: #143428;
+  --font-sans: var(--font-open-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/* ------------------------------------------------------------------ */
-/* Base                                                                */
-/* ------------------------------------------------------------------ */
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: #fff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 ::selection {
-  background: var(--green);
+  background: var(--color-accent);
   color: #fff;
 }
-h1,
-h2,
-h3 {
-  text-wrap: balance;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 p,
 li {
   text-wrap: pretty;
 }
-:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 3px;
-  border-radius: 2px;
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
 }
 
 @layer components {
-/* ------------------------------------------------------------------ */
-/* Typographie                                                         */
-/* ------------------------------------------------------------------ */
-.serif {
-  font-family: var(--font-serif);
-}
-.display {
-  font-family: var(--font-serif);
-  font-size: clamp(2.375rem, 5.4vw, 4.125rem);
-  font-weight: 400;
-  font-variation-settings: "opsz" 60;
-  line-height: 1.04;
-  letter-spacing: -0.022em;
-}
-.h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.125rem, 4.2vw, 3.125rem);
-  font-weight: 400;
-  font-variation-settings: "opsz" 48;
-  line-height: 1.08;
-  letter-spacing: -0.018em;
-}
-.h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.625rem, 2.6vw, 2rem);
-  font-weight: 450;
-  font-variation-settings: "opsz" 36;
-  line-height: 1.15;
-  letter-spacing: -0.012em;
-}
-.h3 {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  font-weight: 560;
-  font-variation-settings: "opsz" 20;
-  line-height: 1.3;
-}
-.lead {
-  font-family: var(--font-serif);
-  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-.reading {
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-.small {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.meta {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-.section-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-}
-.num {
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-/* ------------------------------------------------------------------ */
-/* Liens et boutons                                                    */
-/* ------------------------------------------------------------------ */
-.link {
-  color: var(--green);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--green) 35%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition:
-    color 160ms var(--ease),
-    text-decoration-color 160ms var(--ease);
-}
-.link:hover {
-  color: var(--green-hover);
-  text-decoration-color: currentColor;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 2px;
-  padding: 0.7rem 1.05rem;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    background-color 160ms var(--ease),
-    border-color 160ms var(--ease),
-    color 160ms var(--ease);
-}
-.btn-primary {
-  background: var(--green);
-  border: 1px solid var(--green);
-  color: #fff;
-}
-.btn-primary:hover {
-  background: var(--green-hover);
-  border-color: var(--green-hover);
-}
-.btn-plain {
-  background: transparent;
-  border: 1px solid var(--rule-strong);
-  color: var(--ink);
-}
-.btn-plain:hover {
-  border-color: var(--ink);
-}
-
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 2px;
-  color: var(--ink-2);
-  transition:
-    background-color 160ms var(--ease),
-    color 160ms var(--ease);
-}
-.icon-btn:hover {
-  background: var(--paper-deep);
-  color: var(--ink);
-}
-
-.nav-link {
-  position: relative;
-  font-size: 0.9375rem;
-  color: var(--ink-2);
-  transition: color 160ms var(--ease);
-}
-.nav-link:hover {
-  color: var(--ink);
-}
-.nav-link[aria-current="page"] {
-  color: var(--ink);
-}
-.nav-link[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.45rem;
-  height: 2px;
-  background: var(--green);
-}
-
-/* ------------------------------------------------------------------ */
-/* Index (listes de projets, de notes)                                 */
-/* ------------------------------------------------------------------ */
-.index-row {
-  transition: background-color 160ms var(--ease);
-}
-.index-row:hover {
-  background: var(--paper-deep);
-}
-.index-row:hover .index-title {
-  color: var(--green);
-}
-.index-title {
-  transition: color 160ms var(--ease);
-}
-
-/* Liste à puces sobre (tiret court) */
-.dash-list > li {
-  position: relative;
-  padding-left: 1.1rem;
-}
-.dash-list > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.82em;
-  width: 0.5rem;
-  height: 1px;
-  background: var(--ink-3);
-}
-
-/* Ouverture d'une ligne d'index */
-@keyframes open-row {
-  from {
-    opacity: 0;
-    transform: translateY(-3px);
+  /* Texte des rangées : gris, demi-gras, comme Yourfolio */
+  .row-text {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--color-grey);
   }
-  to {
-    opacity: 1;
-    transform: none;
+  @media (min-width: 768px) {
+    .row-text {
+      font-size: 1.125rem;
+    }
+  }
+  .row-text strong,
+  .row-text b {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .row-text > * + * {
+    margin-top: 0.9em;
+  }
+  .row-label {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  @media (min-width: 768px) {
+    .row-label {
+      font-size: 1rem;
+    }
+  }
+
+  .a {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2em;
+    transition:
+      color 200ms ease,
+      text-decoration-color 200ms ease;
+  }
+  .a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .btn-accent:hover {
+    background: var(--color-accent-hover);
+  }
+  .btn-line {
+    border: 2px solid var(--color-ink);
+    color: var(--color-ink);
+    padding: calc(0.85rem - 2px) calc(1.6rem - 2px);
+  }
+  .btn-line:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .nav-a {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #8a8a8a;
+    transition: color 400ms ease;
+  }
+  .nav-a:hover,
+  .nav-a[aria-current="page"] {
+    color: var(--color-ink);
+  }
+
+  .dash > li {
+    position: relative;
+    padding-left: 1.1em;
+  }
+  .dash > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.55em;
+    height: 2px;
+    background: var(--color-accent);
   }
 }
-.opening {
-  animation: open-row 200ms var(--ease);
-}
 
 /* ------------------------------------------------------------------ */
-/* Graphique du parcours                                               */
-/* ------------------------------------------------------------------ */
-.track-grid {
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--rule) 0,
-    var(--rule) 1px,
-    transparent 1px,
-    transparent var(--tick)
-  );
-  background-position: var(--offset) 0;
-  background-size: calc(100% - var(--offset)) 100%;
-  background-repeat: no-repeat;
-}
-.bar {
-  position: absolute;
-  top: 50%;
-  height: 10px;
-  margin-top: -5px;
-  border-radius: 1px;
-}
-.bar-current {
-  background: var(--green);
-}
-.bar-past {
-  background: var(--past);
-}
-.bar-upcoming {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--ochre) 0,
-    var(--ochre) 2px,
-    transparent 2px,
-    transparent 5px
-  );
-  box-shadow: inset 0 0 0 1px var(--ochre);
-}
-.bar-open-end {
-  mask-image: linear-gradient(to right, black 55%, transparent);
-}
-.bar-open-start {
-  mask-image: linear-gradient(to left, black 55%, transparent);
-}
-.point {
-  position: absolute;
-  top: 50%;
-  width: 11px;
-  height: 11px;
-  margin: -5.5px 0 0 -5.5px;
-  transform: rotate(45deg);
-}
-.today-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0;
-  border-left: 2px solid var(--ochre-line);
-  margin-left: -1px;
-}
-.chart-row {
-  transition: background-color 160ms var(--ease);
-}
-.chart-row:hover,
-.chart-row[aria-expanded="true"] {
-  background: var(--paper-deep);
-}
-}
-
-/* ------------------------------------------------------------------ */
-/* Lecture longue (notes de la revue)                                  */
+/* Notes de la revue macro : lecture longue                            */
 /* ------------------------------------------------------------------ */
 .prose-revue {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  line-height: 1.7;
-  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #4a4a4a;
 }
 .prose-revue > * + * {
-  margin-top: 1.15em;
+  margin-top: 1.2em;
 }
 .prose-revue h2 {
   margin-top: 2.2em;
-  font-size: 1.625rem;
-  font-weight: 500;
-  font-variation-settings: "opsz" 32;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
 }
 .prose-revue h3 {
   margin-top: 1.8em;
-  font-size: 1.3125rem;
-  font-weight: 560;
-  line-height: 1.3;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
 }
 .prose-revue h2 + *,
 .prose-revue h3 + * {
-  margin-top: 0.7em;
+  margin-top: 0.6em;
 }
 .prose-revue strong {
-  font-weight: 650;
+  font-weight: 700;
+  color: var(--color-ink);
 }
 .prose-revue a {
-  color: var(--green);
+  color: var(--color-accent);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-.prose-revue a:hover {
-  color: var(--green-hover);
-}
 .prose-revue blockquote {
-  margin: 1.8em 0;
+  border-left: 3px solid var(--color-accent);
   padding-left: 1.25rem;
-  border-left: 2px solid var(--green);
   font-style: italic;
-  color: var(--ink-2);
 }
 .prose-revue figure {
   margin: 2.2em 0;
@@ -402,87 +208,41 @@ li {
 .prose-revue figure img {
   display: block;
   width: 100%;
-  border-top: 2px solid var(--ink);
-  border-bottom: 1px solid var(--rule);
-  background: var(--surface);
+  background: var(--color-hero);
   padding: 1.25rem 0.75rem;
 }
 .prose-revue figcaption {
   margin-top: 0.6rem;
-  font-family: var(--font-sans);
   font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--ink-3);
-}
-.prose-revue ul,
-.prose-revue ol {
-  padding-left: 1.25rem;
+  font-weight: 600;
+  color: var(--color-grey);
 }
 .prose-revue ul {
   list-style: disc;
+  padding-left: 1.25rem;
 }
 .prose-revue ol {
   list-style: decimal;
-}
-.prose-revue li + li {
-  margin-top: 0.4em;
+  padding-left: 1.25rem;
 }
 .prose-revue hr {
-  margin: 2.6em 0 1.6em;
+  margin: 2.5em 0 1.5em;
   border: 0;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--color-line);
 }
 .prose-revue hr ~ p {
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--ink-2);
-}
-.prose-revue code {
-  padding: 0.1em 0.3em;
-  background: var(--paper-deep);
-  font-size: 0.88em;
+  color: var(--color-grey);
 }
 .prose-revue table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-sans);
   font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
 }
 .prose-revue th,
 .prose-revue td {
-  padding: 0.55em 0.75em 0.55em 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 0.5em 0.75em 0.5em 0;
+  border-bottom: 1px solid var(--color-line);
   text-align: left;
-}
-.prose-revue th {
-  font-weight: 600;
-  border-bottom-color: var(--ink);
-}
-
-/* ------------------------------------------------------------------ */
-/* Mouvement réduit                                                    */
-/* ------------------------------------------------------------------ */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Impression : une page propre, sans navigation                       */
-/* ------------------------------------------------------------------ */
-@media print {
-  header,
-  footer,
-  .no-print {
-    display: none !important;
-  }
-  body {
-    background: #fff;
-  }
 }

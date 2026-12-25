@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 import { LangProvider } from "@/lib/i18n";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
-/* Polices auto-hébergées : le site ne dépend d'aucun service externe pour
-   s'afficher. Source Serif 4 (titres et lecture), Libre Franklin (interface,
-   chiffres). Licences dans src/fonts. */
-const sourceSerif = localFont({
-  variable: "--font-source-serif",
+/* Open Sans auto-hébergée (licence dans src/fonts), comme le thème Yourfolio. */
+const openSans = localFont({
+  variable: "--font-open-sans",
   src: [
-    { path: "../fonts/SourceSerif4-Variable.woff2", style: "normal", weight: "200 900" },
-    { path: "../fonts/SourceSerif4-Variable-Italic.woff2", style: "italic", weight: "200 900" },
+    { path: "../fonts/OpenSans-Variable.woff2", style: "normal", weight: "300 800" },
+    { path: "../fonts/OpenSans-Variable-Italic.woff2", style: "italic", weight: "300 800" },
   ],
-  display: "swap",
-});
-
-const franklin = localFont({
-  variable: "--font-franklin",
-  src: [{ path: "../fonts/LibreFranklin-Variable.woff2", style: "normal", weight: "100 900" }],
   display: "swap",
 });
 
@@ -30,7 +22,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL("https://site-hamza.vercel.app"),
   title: {
-    default: "Hamza Benmessaoud | Économie appliquée et finance",
+    default: "Hamza Benmessaoud",
     template: "%s | Hamza Benmessaoud",
   },
   description,
@@ -38,12 +30,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_CA",
     siteName: "Hamza Benmessaoud",
-    title: "Hamza Benmessaoud | Économie appliquée et finance",
+    title: "Hamza Benmessaoud",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hamza Benmessaoud | Économie appliquée et finance",
+    title: "Hamza Benmessaoud",
     description,
   },
 };
@@ -54,20 +46,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${sourceSerif.variable} ${franklin.variable} h-full`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="fr" className={openSans.variable}>
+      <body className="flex min-h-screen flex-col">
         <LangProvider>
-          <a
-            href="#contenu"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-3 focus:py-2"
-          >
-            Aller au contenu
-          </a>
-          <Nav />
-          <main id="contenu" className="flex flex-1 flex-col">
+          <SiteHeader />
+          <main id="contenu" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <SiteFooter />
         </LangProvider>
         <Analytics />
       </body>

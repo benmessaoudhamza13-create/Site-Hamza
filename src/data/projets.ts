@@ -5,8 +5,12 @@ export type Categorie = "Quantitatif" | "Portefeuille" | "Valorisation" | "Écon
 export type Projet = {
   slug: string;
   titre: L;
-  /** Cadre court affiché dans l'index (ex. « M.Sc., 2026 »). */
-  contexte: L;
+  /** Année affichée dans l'archive (vide si inconnue). */
+  annee: string;
+  /** Où le projet a été fait (école, compétition, employeur). */
+  cadre: L;
+  /** Aperçu de la première page du document. */
+  vignette?: string;
   /** Cours, compétition ou stage, en une ligne. */
   periode: L;
   categorie: Categorie;
@@ -34,7 +38,9 @@ export const projets: Projet[] = [
       fr: "Modèle factoriel des devises par analyse en composantes principales",
       en: "Currency factor model using principal component analysis",
     },
-    contexte: { fr: "M.Sc., 2026", en: "M.Sc., 2026" },
+    annee: "2026",
+    cadre: { fr: "HEC Montréal, M.Sc.", en: "HEC Montréal, M.Sc." },
+    vignette: "/vignettes/modele-factoriel-devises.png",
     periode: {
       fr: "M.Sc., Méthodes économétriques en finance (MATH60231), hiver 2026. Travail individuel.",
       en: "M.Sc., Econometric Methods in Finance (MATH60231), winter 2026. Individual work.",
@@ -74,7 +80,9 @@ export const projets: Projet[] = [
       fr: "Déterminants macro-financiers du taux de change CAD/USD",
       en: "Macro-financial drivers of the CAD/USD exchange rate",
     },
-    contexte: { fr: "B.A.A., 2025", en: "B.B.A., 2025" },
+    annee: "2025",
+    cadre: { fr: "HEC Montréal, B.A.A.", en: "HEC Montréal, B.B.A." },
+    vignette: "/vignettes/cad-usd-determinants.png",
     periode: {
       fr: "B.A.A., Introduction à l’économétrie (ECON20806), automne 2025. Équipe de 4.",
       en: "B.B.A., Introduction to Econometrics (ECON20806), fall 2025. Team of 4.",
@@ -118,7 +126,8 @@ export const projets: Projet[] = [
       fr: "Défi de gestion d’actifs BNC : marchés émergents et gouvernance",
       en: "NBC asset management challenge: emerging markets and governance",
     },
-    contexte: { fr: "Stage FBNGP, 2025", en: "NBFWM internship, 2025" },
+    annee: "2025",
+    cadre: { fr: "Banque Nationale", en: "National Bank" },
     periode: {
       fr: "Compétition inter-cohortes, cohorte financière de la Banque Nationale, 2025.",
       en: "Inter-cohort competition, National Bank finance cohort, 2025.",
@@ -159,7 +168,9 @@ export const projets: Projet[] = [
       fr: "Performance et risque du trading de détail (GameStop et Robinhood)",
       en: "Performance and risk of retail trading (GameStop and Robinhood)",
     },
-    contexte: { fr: "M.Sc., 2026", en: "M.Sc., 2026" },
+    annee: "2026",
+    cadre: { fr: "HEC Montréal, M.Sc.", en: "HEC Montréal, M.Sc." },
+    vignette: "/vignettes/gamestop-robinhood.png",
     periode: {
       fr: "M.Sc., Méthodes économétriques en finance (MATH60231), hiver 2026. Travail individuel.",
       en: "M.Sc., Econometric Methods in Finance (MATH60231), winter 2026. Individual work.",
@@ -199,7 +210,9 @@ export const projets: Projet[] = [
       fr: "Évaluation de BlackBerry : recommandation de vente",
       en: "BlackBerry valuation: sell recommendation",
     },
-    contexte: { fr: "B.A.A., 2024", en: "B.B.A., 2024" },
+    annee: "2024",
+    cadre: { fr: "HEC Montréal, B.A.A.", en: "HEC Montréal, B.B.A." },
+    vignette: "/vignettes/blackberry-dcf.png",
     periode: {
       fr: "B.A.A., HEC Montréal. Données de marché au 29 novembre 2024.",
       en: "B.B.A., HEC Montréal. Market data as of November 29, 2024.",
@@ -239,7 +252,9 @@ export const projets: Projet[] = [
       fr: "Dollarama : thèse d’achat avec intégration ESG",
       en: "Dollarama: buy thesis with ESG integration",
     },
-    contexte: { fr: "Compétition, 2026", en: "Competition, 2026" },
+    annee: "2026",
+    cadre: { fr: "Club IRQ et Finance Montréal", en: "Club IRQ and Finance Montréal" },
+    vignette: "/vignettes/dollarama-esg.png",
     periode: {
       fr: "Compétition de stock pitch, Club IRQ et Finance Montréal, février 2026.",
       en: "Stock pitch competition, Club IRQ and Finance Montréal, February 2026.",
@@ -279,7 +294,8 @@ export const projets: Projet[] = [
       fr: "Hausses d’impôt et inégalités au Québec, en Ontario et en Alberta",
       en: "Tax increases and inequality in Quebec, Ontario and Alberta",
     },
-    contexte: { fr: "B.A.A.", en: "B.B.A." },
+    annee: "",
+    cadre: { fr: "HEC Montréal, B.A.A.", en: "HEC Montréal, B.B.A." },
     periode: {
       fr: "B.A.A., Politique de finance publique (PFP 20815).",
       en: "B.B.A., Public Finance Policy (PFP 20815).",
@@ -318,7 +334,8 @@ export const projets: Projet[] = [
       fr: "Frais de scolarité et rendement de l’éducation au Québec",
       en: "Tuition fees and the return to education in Quebec",
     },
-    contexte: { fr: "B.A.A.", en: "B.B.A." },
+    annee: "",
+    cadre: { fr: "HEC Montréal, B.A.A.", en: "HEC Montréal, B.B.A." },
     periode: {
       fr: "B.A.A., Politique de finance publique (PFP 20815).",
       en: "B.B.A., Public Finance Policy (PFP 20815).",
@@ -359,7 +376,8 @@ export const projets: Projet[] = [
       fr: "Marchés prédictifs comme outil de couverture macro",
       en: "Prediction markets as a macro hedging tool",
     },
-    contexte: { fr: "Projet supervisé", en: "Supervised project" },
+    annee: "2026",
+    cadre: { fr: "HEC Montréal, M.Sc.", en: "HEC Montréal, M.Sc." },
     periode: {
       fr: "Projet supervisé de M.Sc. avec le prof. Anthony Sanford, commencé en décembre 2026.",
       en: "M.Sc. supervised project with Prof. Anthony Sanford, started in December 2026.",
@@ -395,7 +413,8 @@ export const projets: Projet[] = [
       fr: "CFA Institute Research Challenge",
       en: "CFA Institute Research Challenge",
     },
-    contexte: { fr: "Compétition, 2026-2027", en: "Competition, 2026-2027" },
+    annee: "2026",
+    cadre: { fr: "CFA Institute", en: "CFA Institute" },
     periode: {
       fr: "Équipe représentant HEC Montréal, édition 2026-2027.",
       en: "Team representing HEC Montréal, 2026-2027 edition.",

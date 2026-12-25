@@ -15,22 +15,19 @@ Puis ouvrir http://localhost:3000.
 
 | Pour changer… | Fichier |
 | --- | --- |
-| Le parcours (graphique de « Mon parcours » et bloc « En ce moment » de l’accueil) | `src/data/parcours.ts` |
+| Le bloc « En ce moment » de l’accueil (dates de début et de fin) | `src/app/HomeView.tsx` |
+| La page À propos (formation, expériences, compétences, à côté) | `src/app/apropos/page.tsx` |
 | Les projets (accueil et page Projets) | `src/data/projets.ts` |
 | Les textes de l’interface, en français et en anglais | `src/i18n/ui.ts` |
-| Les compétences et l’engagement | `src/app/apropos/page.tsx` (en haut du fichier) |
 | Une note de la revue macro | un fichier `.md` dans `content/revue/` |
 | Les PDF (CV, projets, notes) | `public/documents/` et `public/revue/` |
 
-### Le parcours
+### Les statuts datés
 
-Chaque étape a une date de début et de fin au format `AAAA-MM` ou `AAAA-MM-JJ`.
-`end: null` veut dire « toujours en cours ». Le statut (terminé, en cours, à venir)
-et la ligne « aujourd’hui » se calculent seuls dans le navigateur : pas besoin de
-republier le site quand un stage commence ou finit.
-
-Pour qu’une étape apparaisse dans « En ce moment » sur l’accueil, ajouter
-`maintenant: 1` (le chiffre donne l’ordre). Elle disparaît d’elle-même une fois terminée.
+Les éléments de « En ce moment » (accueil) et de « Où j’en suis » (À propos) ont une
+date de début et de fin au format `AAAA-MM` ou `AAAA-MM-JJ`. Le statut (à venir,
+en cours, terminé) se calcule seul dans le navigateur (`src/lib/dates.ts`) : pas
+besoin de republier le site quand un stage commence ou finit.
 
 ### Ajouter une note de revue macro
 
@@ -52,17 +49,21 @@ La première image du texte sert d’aperçu sur l’accueil.
 
 ### Ajouter un projet
 
-Copier une entrée de `src/data/projets.ts`. Pour un PDF, déposer le fichier dans
+Copier une entrée de `src/data/projets.ts` : chaque projet a sa propre page
+`/projets/<slug>`, générée automatiquement. Pour un PDF, déposer le fichier dans
 `public/documents/` et indiquer `document: "/documents/nom.pdf"`. Pour créditer
 des coéquipiers : `credits: { fr: [...], en: [...] }`. Pour un projet en cours :
-`statut: "En cours"`.
+`statut: "En cours"`. Pour une vignette, déposer une image 16:10 dans
+`public/vignettes/` et indiquer `vignette: "/vignettes/nom.png"`.
 
 ## Design
 
-Papier `#F6F5F0`, encre `#17211C`, vert forêt `#1F4D3F`, ocre pour « aujourd’hui ».
-Source Serif 4 pour les titres et la lecture, Libre Franklin pour l’interface et
-les chiffres (polices auto-hébergées dans `src/fonts`). Les projets et les notes
-sont présentés en index, comme dans une publication de recherche.
+Mise en page adaptée du thème Hugo [Yourfolio](https://github.com/serg/yourfolio)
+(licence MIT) : bandeau gris `#F1F1F1`, texte `#2F2F2F`, gris `#6B6B6B`, accent
+vert forêt `#1F4D3F` (une ligne dans `src/app/globals.css` pour le changer).
+Open Sans auto-hébergée dans `src/fonts`. Chaque page est une suite de rangées
+« libellé à gauche, texte à droite » (`Row` dans `src/components/blocks.tsx`).
+La skyline de Montréal au trait est dans `src/components/Skyline.tsx`.
 
 ## Mesure d’audience
 

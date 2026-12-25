@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import ReactMarkdown, { type Components } from "react-markdown";
-import { FileDown } from "lucide-react";
+import { ArrowLeft, FileDown } from "lucide-react";
 import type { Note } from "@/lib/revue";
 import { useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
+import { Hero } from "@/components/blocks";
+import { WRAP } from "@/lib/layout";
 
 type Neighbour = { slug: string; titre: string } | undefined;
 
@@ -14,7 +16,7 @@ const components: Components = {
   a: ({ href = "", children }) => {
     const external = /^https?:\/\//.test(href);
     return (
-      <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
+      <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer noopener" : undefined}>
         {children}
       </a>
     );
@@ -47,57 +49,66 @@ export default function RevueArticle({
   const t = useT();
 
   return (
-    <article className="mx-auto w-full max-w-6xl px-5 pt-10 sm:px-8 md:pt-14">
-      <Link href="/revue" className="link small">
-        {t(ui.revue.back)}
-      </Link>
+    <article>
+      <Hero size="lg">
+        {note.titre}
+        {note.sousTitre ? (
+          <span className="mt-4 block text-[1.25rem] font-semibold leading-snug text-grey md:text-[1.5rem]">{note.sousTitre}</span>
+        ) : null}
+      </Hero>
 
-      <header className="mt-10 max-w-3xl">
-        <p className="meta num">
-          {note.categorie}. {note.dateLabel}. {note.minutes} {t(ui.revue.minutes)}
-        </p>
-        <h1 className="display mt-4">{note.titre}</h1>
-        {note.sousTitre ? <p className="lead mt-4 italic">{note.sousTitre}</p> : null}
-        <p className="small mt-6">Hamza Benmessaoud</p>
-      </header>
+      <div className={`${WRAP} pt-14 md:pt-20`}>
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-[42%_1fr]">
+          <aside className="row-text space-y-2 text-[1rem] md:sticky md:top-32 md:self-start">
+            <p className="row-label">{note.dateLabel}</p>
+            <p>
+              {t(ui.revue.by)} <strong>Hamza Benmessaoud</strong>
+            </p>
+            <p>
+              {note.minutes} {t(ui.revue.minutes)}
+            </p>
+            {note.pdf ? (
+              <p className="pt-2">
+                <a href={note.pdf} download className="a inline-flex items-center gap-2">
+                  <FileDown aria-hidden className="h-4 w-4" strokeWidth={2} />
+                  {t(ui.revue.download)}
+                </a>
+              </p>
+            ) : null}
+            <p className="pt-2">
+              <Link href="/revue" className="a inline-flex items-center gap-2">
+                <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={2.5} />
+                {t(ui.revue.back)}
+              </Link>
+            </p>
+          </aside>
 
-      <div className="mt-10 grid gap-x-14 border-t-2 border-ink pt-8 lg:grid-cols-12">
-        <div className="prose-revue lg:col-span-8 max-w-[40rem]">
-          <ReactMarkdown components={components}>{note.body}</ReactMarkdown>
+          <div className="prose-revue max-w-[40rem]">
+            <ReactMarkdown components={components}>{note.body}</ReactMarkdown>
+          </div>
         </div>
 
-        {note.pdf ? (
-          <aside className="mt-12 lg:col-span-4 lg:mt-1">
-            <div className="lg:sticky lg:top-24 border-t border-rule pt-4">
-              <p className="h3">{t(ui.revue.pdfNote)}</p>
-              <p className="small mt-1">{t(ui.revue.pdfHint)}</p>
-              <a href={note.pdf} download className="btn btn-plain mt-4">
-                <FileDown size={15} strokeWidth={1.6} aria-hidden />
-                {t(ui.revue.download)}
-              </a>
+        {newer || older ? (
+          <nav className="mt-16 grid gap-6 border-t border-line pt-10 md:grid-cols-[42%_1fr] md:gap-x-10" aria-label={t(ui.revue.back)}>
+            <div>
+              {older ? (
+                <Link href={`/revue/${older.slug}`} className="group block">
+                  <span className="row-label block">{t(ui.revue.previous)}</span>
+                  <span className="row-text block group-hover:text-accent">{older.titre}</span>
+                </Link>
+              ) : null}
             </div>
-          </aside>
+            <div>
+              {newer ? (
+                <Link href={`/revue/${newer.slug}`} className="group block">
+                  <span className="row-label block">{t(ui.revue.next)}</span>
+                  <span className="row-text block group-hover:text-accent">{newer.titre}</span>
+                </Link>
+              ) : null}
+            </div>
+          </nav>
         ) : null}
       </div>
-
-      {newer || older ? (
-        <nav className="mt-16 grid max-w-[40rem] gap-6 border-t border-rule pt-6 sm:grid-cols-2" aria-label={t(ui.revue.others)}>
-          {older ? (
-            <Link href={`/revue/${older.slug}`} className="group">
-              <span className="meta block">{t(ui.revue.previous)}</span>
-              <span className="serif mt-1 block text-lg leading-snug group-hover:text-green">{older.titre}</span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {newer ? (
-            <Link href={`/revue/${newer.slug}`} className="group sm:text-right">
-              <span className="meta block">{t(ui.revue.next)}</span>
-              <span className="serif mt-1 block text-lg leading-snug group-hover:text-green">{newer.titre}</span>
-            </Link>
-          ) : null}
-        </nav>
-      ) : null}
     </article>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
+import { Hero, Row, Rows } from "@/components/blocks";
 
 const EMAIL = "hamza.ben-messaoud@hec.ca";
 
@@ -19,61 +20,45 @@ export default function ContactPage() {
     } catch {}
   };
 
-  const rows = [
-    {
-      label: t(ui.contact.email),
-      value: (
-        <a href={`mailto:${EMAIL}`} className="hover:text-green break-all">
-          {EMAIL}
-        </a>
-      ),
-      extra: (
-        <button type="button" onClick={copy} className="btn btn-plain py-2 text-[0.875rem]" aria-live="polite">
-          {copied ? <Check size={15} strokeWidth={1.8} aria-hidden className="text-green" /> : <Copy size={15} strokeWidth={1.6} aria-hidden />}
-          {copied ? t(ui.contact.copied) : t(ui.contact.copy)}
-        </button>
-      ),
-    },
-    {
-      label: t(ui.contact.phone),
-      value: (
-        <a href="tel:+14386301061" className="num hover:text-green">
-          438 630-1061
-        </a>
-      ),
-    },
-    {
-      label: t(ui.contact.linkedin),
-      value: (
-        <a href="https://linkedin.com/in/hamza-benmessaoud" target="_blank" rel="noreferrer" className="hover:text-green break-all">
-          linkedin.com/in/hamza-benmessaoud
-        </a>
-      ),
-    },
-  ];
+  const big = "block break-words text-[1.25rem] sm:text-[1.375rem] font-bold leading-snug text-ink transition-colors duration-200 hover:text-accent md:text-[1.625rem]";
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pt-14 sm:px-8 md:pt-20">
-      <header className="max-w-3xl">
-        <h1 className="h1">{t(ui.contact.title)}</h1>
-        <p className="lead mt-5">{t(ui.contact.intro)}</p>
-      </header>
+    <>
+      <Hero size="lg">{t(ui.contact.title)}</Hero>
 
-      <dl className="mt-14 max-w-4xl border-t-2 border-ink">
-        {rows.map((r) => (
-          <div
-            key={r.label}
-            className="grid items-baseline gap-x-8 gap-y-2 border-b border-rule py-6 sm:grid-cols-[8rem_1fr_auto]"
-          >
-            <dt className="small">{r.label}</dt>
-            <dd className="serif text-[1.5rem] leading-tight tracking-[-0.01em] transition-colors duration-150 md:text-[1.75rem]">
-              {r.value}
-            </dd>
-            {r.extra ? <dd>{r.extra}</dd> : null}
+      <Rows>
+        <Row label={t(ui.contact.label)}>
+          <p>{t(ui.contact.intro)}</p>
+        </Row>
+
+        <Row label={t(ui.contact.email)} line>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={`mailto:${EMAIL}`} className={big}>
+              {EMAIL}
+            </a>
+            <button type="button" onClick={copy} className="btn btn-line py-2 text-[0.875rem]" aria-live="polite">
+              {copied ? <Check aria-hidden className="h-4 w-4" strokeWidth={2.5} /> : <Copy aria-hidden className="h-4 w-4" strokeWidth={2} />}
+              {copied ? t(ui.contact.copied) : t(ui.contact.copy)}
+            </button>
           </div>
-        ))}
-      </dl>
-      <p className="small mt-6">{t(ui.contact.location)}</p>
-    </div>
+        </Row>
+
+        <Row label={t(ui.contact.phone)}>
+          <a href="tel:+14386301061" className={big}>
+            438 630-1061
+          </a>
+        </Row>
+
+        <Row label={t(ui.contact.linkedin)}>
+          <a href="https://linkedin.com/in/hamza-benmessaoud" target="_blank" rel="noreferrer noopener" className={big}>
+            linkedin.com/in/<wbr /><span className="whitespace-nowrap">hamza-benmessaoud</span>
+          </a>
+        </Row>
+
+        <Row label={t(ui.contact.where)}>
+          <p>{t(ui.contact.location)}</p>
+        </Row>
+      </Rows>
+    </>
   );
 }

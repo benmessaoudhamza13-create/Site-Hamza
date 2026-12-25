@@ -44,6 +44,16 @@ function toIso(value: unknown): string {
   throw new Error(`Date invalide dans le frontmatter : ${String(value)}`);
 }
 
+/**
+ * Typographie française : apostrophe courbe et espace fine insécable avant
+ * « : ; ? ! % » (pour qu'un deux-points ne se retrouve jamais en début de ligne).
+ */
+function typo(text: string): string {
+  return text
+    .replace(/(\p{L})'(\p{L})/gu, "$1\u2019$2")
+    .replace(/ (?=[:;?%]|!(?!\[))/g, "\u202F");
+}
+
 function readFile(file: string): Note {
   const raw = fs.readFileSync(path.join(DIR, file), "utf8");
   const { data, content } = matter(raw);
@@ -58,20 +68,20 @@ function readFile(file: string): Note {
 
   // Le corps commence souvent par le titre en H1 : on l'enlève pour ne pas
   // l'afficher deux fois (le titre vient du frontmatter).
-  const body = content.replace(/^\s*#\s+[^\n]+\n+/, "");
+  const body = typo(content.replace(/^\s*#\s+[^\n]+\n+/, ""));
 
   const image = body.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1];
   const words = body.split(/\s+/).filter(Boolean).length;
 
   return {
     slug: String(data.slug),
-    titre: String(data.titre),
-    sousTitre: data.sous_titre ? String(data.sous_titre) : undefined,
+    titre: typo(String(data.titre)),
+    sousTitre: data.sous_titre ? typo(String(data.sous_titre)) : undefined,
     date: iso,
     dateLabel,
     categorie: String(data.categorie),
     pdf: data.pdf ? String(data.pdf) : undefined,
-    resume: String(data.resume),
+    resume: typo(String(data.resume)),
     image,
     minutes: Math.max(1, Math.round(words / 200)),
     body,
