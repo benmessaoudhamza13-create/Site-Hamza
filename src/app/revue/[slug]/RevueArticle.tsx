@@ -9,7 +9,7 @@ import { ui } from "@/i18n/ui";
 
 type Neighbour = { slug: string; titre: string } | undefined;
 
-/* Rendu markdown → composants du site (liens externes, figures légendées). */
+/* Rendu markdown vers les composants du site (liens externes, figures légendées). */
 const components: Components = {
   a: ({ href = "", children }) => {
     const external = /^https?:\/\//.test(href);
@@ -27,8 +27,7 @@ const components: Components = {
       {alt ? <figcaption>{alt}</figcaption> : null}
     </figure>
   ),
-  // Un paragraphe qui ne contient qu'une image devient la figure elle-même
-  // (une <figure> dans un <p> n'est pas du HTML valide).
+  // Un paragraphe qui ne contient qu'une image devient la figure elle-même.
   p: ({ node, children }) => {
     const only = node?.children?.length === 1 ? node.children[0] : undefined;
     if (only && only.type === "element" && only.tagName === "img") return <>{children}</>;
@@ -48,74 +47,53 @@ export default function RevueArticle({
   const t = useT();
 
   return (
-    <article className="mx-auto max-w-2xl px-6 py-16 md:py-20">
-      <Link href="/revue" className="link-arrow back meta text-dim transition-colors duration-200 hover:text-accent">
-        <span className="arrow">←</span> {t(ui.revue.back)}
+    <article className="mx-auto w-full max-w-6xl px-5 pt-10 sm:px-8 md:pt-14">
+      <Link href="/revue" className="link small">
+        {t(ui.revue.back)}
       </Link>
 
-      {/* En-tête */}
-      <header className="mt-10">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="eyebrow">{note.dateLabel}</p>
-          <span className="chip chip-accent">{note.categorie}</span>
-          <span className="label">
-            {note.minutes} {t(ui.revue.minutes)}
-          </span>
-        </div>
-        <h1 className="mt-5 font-display text-4xl italic leading-[1.1] tracking-tight md:text-5xl">
-          {note.titre}
-        </h1>
-        {note.sousTitre ? (
-          <p className="mt-4 font-display text-xl leading-snug text-dim md:text-2xl">{note.sousTitre}</p>
-        ) : null}
-        {note.pdf ? (
-          <div className="mt-8">
-            <a href={note.pdf} download className="btn btn-primary">
-              <FileDown size={14} strokeWidth={1.75} aria-hidden />
-              {t(ui.revue.download)}
-            </a>
-          </div>
-        ) : null}
+      <header className="mt-10 max-w-3xl">
+        <p className="meta num">
+          {note.categorie}. {note.dateLabel}. {note.minutes} {t(ui.revue.minutes)}
+        </p>
+        <h1 className="display mt-4">{note.titre}</h1>
+        {note.sousTitre ? <p className="lead mt-4 italic">{note.sousTitre}</p> : null}
+        <p className="small mt-6">Hamza Benmessaoud</p>
       </header>
 
-      {/* Corps */}
-      <div className="prose-revue mt-12 border-t rule pt-10">
-        <ReactMarkdown components={components}>{note.body}</ReactMarkdown>
+      <div className="mt-10 grid gap-x-14 border-t-2 border-ink pt-8 lg:grid-cols-12">
+        <div className="prose-revue lg:col-span-8 max-w-[40rem]">
+          <ReactMarkdown components={components}>{note.body}</ReactMarkdown>
+        </div>
+
+        {note.pdf ? (
+          <aside className="mt-12 lg:col-span-4 lg:mt-1">
+            <div className="lg:sticky lg:top-24 border-t border-rule pt-4">
+              <p className="h3">{t(ui.revue.pdfNote)}</p>
+              <p className="small mt-1">{t(ui.revue.pdfHint)}</p>
+              <a href={note.pdf} download className="btn btn-plain mt-4">
+                <FileDown size={15} strokeWidth={1.6} aria-hidden />
+                {t(ui.revue.download)}
+              </a>
+            </div>
+          </aside>
+        ) : null}
       </div>
 
-      {/* Rappel PDF */}
-      {note.pdf ? (
-        <aside className="card card-static mt-14 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-display text-lg">{t(ui.revue.pdfNote)}</p>
-            <p className="mt-1 text-sm text-dim">{t(ui.revue.pdfHint)}</p>
-          </div>
-          <a href={note.pdf} download className="btn btn-secondary shrink-0">
-            <FileDown size={14} strokeWidth={1.75} aria-hidden />
-            {t(ui.revue.download)}
-          </a>
-        </aside>
-      ) : null}
-
-      {/* Navigation entre notes */}
       {newer || older ? (
-        <nav className="mt-10 grid gap-4 border-t rule pt-8 sm:grid-cols-2" aria-label="Autres notes">
+        <nav className="mt-16 grid max-w-[40rem] gap-6 border-t border-rule pt-6 sm:grid-cols-2" aria-label={t(ui.revue.others)}>
           {older ? (
             <Link href={`/revue/${older.slug}`} className="group">
-              <span className="label block">{t(ui.revue.previous)}</span>
-              <span className="mt-1 block font-display text-lg italic leading-snug transition-colors duration-200 group-hover:text-accent">
-                {older.titre}
-              </span>
+              <span className="meta block">{t(ui.revue.previous)}</span>
+              <span className="serif mt-1 block text-lg leading-snug group-hover:text-green">{older.titre}</span>
             </Link>
           ) : (
             <span />
           )}
           {newer ? (
             <Link href={`/revue/${newer.slug}`} className="group sm:text-right">
-              <span className="label block">{t(ui.revue.next)}</span>
-              <span className="mt-1 block font-display text-lg italic leading-snug transition-colors duration-200 group-hover:text-accent">
-                {newer.titre}
-              </span>
+              <span className="meta block">{t(ui.revue.next)}</span>
+              <span className="serif mt-1 block text-lg leading-snug group-hover:text-green">{newer.titre}</span>
             </Link>
           ) : null}
         </nav>

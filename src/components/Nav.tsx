@@ -13,35 +13,34 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const links = [
-    { href: "/apropos", label: t(ui.nav.parcours) },
+    { href: "/apropos", label: t(ui.nav.parcours), short: t(ui.nav.parcoursShort) },
     { href: "/projets", label: t(ui.nav.projets) },
-    { href: "/revue", label: t(ui.nav.revue) },
+    { href: "/revue", label: t(ui.nav.revue), short: t(ui.nav.revueShort) },
+    { href: "/contact", label: t(ui.nav.contact) },
   ];
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-paper/85 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
-        scrolled ? "rule shadow-[0_8px_24px_rgba(31,36,32,0.06)]" : "border-transparent"
+      className={`sticky top-0 z-40 border-b bg-paper/92 backdrop-blur-sm transition-colors duration-200 ${
+        scrolled ? "border-rule" : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
-        <Link href="/" className="group flex flex-col gap-1 leading-none">
-          <span className="font-display text-lg tracking-tight transition-colors duration-200 group-hover:text-accent">
-            Hamza Benmessaoud
-          </span>
-          <span className="label hidden sm:block">{t(ui.nav.tagline)}</span>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-5 py-4 sm:px-8">
+        <Link href="/" className="flex items-baseline gap-3">
+          <span className="serif text-[1.3125rem] font-[560] tracking-[-0.01em]">Hamza Benmessaoud</span>
+          <span className="meta hidden lg:inline">{t(ui.nav.tagline)}</span>
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <nav aria-label="Principale" className="flex flex-wrap items-baseline gap-x-5 gap-y-2 sm:gap-x-6">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -49,37 +48,25 @@ export default function Nav() {
               aria-current={isActive(l.href) ? "page" : undefined}
               className="nav-link"
             >
-              {l.label}
+              {l.short ? (
+                <>
+                  <span className="sm:hidden">{l.short}</span>
+                  <span className="hidden sm:inline">{l.label}</span>
+                </>
+              ) : (
+                l.label
+              )}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            aria-current={isActive("/contact") ? "page" : undefined}
-            className={`rounded-[var(--radius-btn)] border px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200 hover:border-accent hover:text-accent ${
-              isActive("/contact") ? "border-accent text-accent" : "rule text-text"
-            }`}
-          >
-            {t(ui.nav.contact)}
-          </Link>
           <button
             type="button"
             onClick={() => setLang(lang === "fr" ? "en" : "fr")}
             aria-label={t(ui.nav.switchTo)}
             title={t(ui.nav.switchTo)}
-            className="relative flex overflow-hidden rounded-full border rule font-mono text-[10px] uppercase tracking-[0.12em]"
+            lang={lang === "fr" ? "en" : "fr"}
+            className="nav-link border-l border-rule pl-4 font-medium sm:pl-5"
           >
-            <span
-              aria-hidden
-              className={`absolute inset-y-0 w-1/2 rounded-full bg-gold transition-transform duration-300 ease-[var(--ease)] ${
-                lang === "en" ? "translate-x-full" : "translate-x-0"
-              }`}
-            />
-            <span className={`relative z-10 px-2.5 py-1 transition-colors duration-200 ${lang === "fr" ? "text-ink" : "text-dim"}`}>
-              FR
-            </span>
-            <span className={`relative z-10 px-2.5 py-1 transition-colors duration-200 ${lang === "en" ? "text-ink" : "text-dim"}`}>
-              EN
-            </span>
+            {t(ui.nav.other)}
           </button>
         </nav>
       </div>

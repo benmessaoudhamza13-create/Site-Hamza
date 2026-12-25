@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
+// Date de construction (heure de Montréal), affichée en pied de page et
+// utilisée comme « aujourd'hui » avant que le navigateur prenne le relais.
+const buildDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Toronto",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_BUILD_DATE: buildDate,
+  },
   async redirects() {
     // L'ancienne section /macro est remplacée par /revue.
     return [

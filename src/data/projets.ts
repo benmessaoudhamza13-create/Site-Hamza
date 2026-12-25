@@ -1,137 +1,68 @@
 import type { L } from "@/lib/i18n";
 
-export type Categorie = "Portefeuille" | "Valorisation" | "Quantitatif" | "Compétition";
-export type Icone = "prediction" | "portfolio" | "fx" | "oil" | "dcf" | "esg" | "retail";
+export type Categorie = "Quantitatif" | "Portefeuille" | "Valorisation" | "Économie appliquée";
 
 export type Projet = {
   slug: string;
-  code: string;
-  icone: Icone;
   titre: L;
+  /** Cadre court affiché dans l'index (ex. « M.Sc., 2026 »). */
+  contexte: L;
+  /** Cours, compétition ou stage, en une ligne. */
   periode: L;
   categorie: Categorie;
   resultat: L;
   description: L;
   details: L<string[]>;
-  tags: L<string[]>;
+  methodes: L<string[]>;
   document?: string;
+  /** Coéquipiers ou groupe avec qui le projet a été réalisé. */
   credits?: L<string[]>;
-  statut?: "Complété" | "En cours";
+  statut?: "En cours";
 };
+
+export const categories: Categorie[] = [
+  "Quantitatif",
+  "Portefeuille",
+  "Valorisation",
+  "Économie appliquée",
+];
 
 export const projets: Projet[] = [
   {
-    slug: "marches-predictifs-macro",
-    code: "P/00",
-    icone: "prediction",
-    titre: {
-      fr: "Marchés prédictifs comme outil de couverture macro",
-      en: "Prediction markets as a macro hedging tool",
-    },
-    periode: {
-      fr: "Projet supervisé — HEC Montréal, avec le Prof. Anthony Sanford",
-      en: "Supervised project — HEC Montréal, with Prof. Anthony Sanford",
-    },
-    categorie: "Quantitatif",
-    statut: "En cours",
-    resultat: { fr: "En développement", en: "In development" },
-    description: {
-      fr: "Exploration des marchés prédictifs (type Polymarket) comme signal ou outil de couverture macro sur les actifs tangibles : or, pétrole, taux.",
-      en: "Exploring prediction markets (Polymarket-style) as a macro signal or hedging tool for tangible assets: gold, oil, rates.",
-    },
-    details: {
-      fr: [
-        "Revue de la littérature sur les marchés prédictifs comme source d'information macro",
-        "Analyse de la stabilité et de la profondeur de marché de ces instruments comme limite potentielle à leur usage direct en couverture",
-      ],
-      en: [
-        "Literature review on prediction markets as a source of macro information",
-        "Analysis of the stability and market depth of these instruments as a potential limit to their direct use in hedging",
-      ],
-    },
-    tags: {
-      fr: ["Marchés prédictifs", "Macro", "Actifs tangibles"],
-      en: ["Prediction markets", "Macro", "Tangible assets"],
-    },
-  },
-  {
-    slug: "defi-bnc",
-    code: "P/01",
-    icone: "portfolio",
-    titre: {
-      fr: "Défi de gestion d'actifs BNC — allocation marchés émergents et gouvernance",
-      en: "NBC Asset Management Challenge — emerging markets allocation and governance",
-    },
-    periode: {
-      fr: "Compétition inter-cohortes — Cohorte Financière BNC",
-      en: "Inter-cohort competition — NBC Finance Cohort",
-    },
-    categorie: "Portefeuille",
-    resultat: {
-      fr: "Alpha de 3 % sur la poche Actions Int'l / Alternatifs (résultat d'équipe)",
-      en: "3% alpha on the Int'l Equities / Alternatives sleeve (team result)",
-    },
-    description: {
-      fr: "Gestion en équipe d'un portefeuille multi-actifs avec gouvernance de risque explicite. Responsable de l'allocation aux marchés émergents et de la gouvernance globale du projet.",
-      en: "Team management of a multi-asset portfolio with explicit risk governance. Responsible for the emerging markets allocation and the overall governance of the project.",
-    },
-    details: {
-      fr: [
-        "Gestion de l'allocation aux marchés émergents (pondération pays / région) au sein d'une équipe de gestion multi-actifs",
-        "Animation de réunions macro hebdomadaires (les lundis) : mise à jour de la thèse et ajustement des décisions d'allocation",
-        "Gouvernance du projet : structure de prise de décision d'équipe",
-        "Résultat d'équipe : alpha de 3 % généré via couverture Delta-Gamma sur la poche Alternatifs, suivi VaR et tracking error",
-      ],
-      en: [
-        "Managed the emerging markets allocation (country / region weights) within a multi-asset management team",
-        "Led weekly macro meetings (Mondays): thesis updates and allocation adjustments",
-        "Project governance: team decision-making structure",
-        "Team result: 3% alpha generated through Delta-Gamma hedging on the Alternatives sleeve, with VaR and tracking error monitoring",
-      ],
-    },
-    tags: {
-      fr: ["Allocation d'actifs", "Marchés émergents", "Gouvernance", "Macro discrétionnaire"],
-      en: ["Asset allocation", "Emerging markets", "Governance", "Discretionary macro"],
-    },
-    credits: {
-      fr: ["la cohorte de stagiaires 2025 FBNGP"],
-      en: ["the 2025 NBFWM intern cohort"],
-    },
-  },
-  {
     slug: "modele-factoriel-devises",
-    code: "P/02",
-    icone: "fx",
     titre: {
       fr: "Modèle factoriel des devises par analyse en composantes principales",
-      en: "Currency factor model via principal component analysis",
+      en: "Currency factor model using principal component analysis",
     },
+    contexte: { fr: "M.Sc., 2026", en: "M.Sc., 2026" },
     periode: {
-      fr: "M.Sc. — Méthodes économétriques en finance, HEC Montréal",
-      en: "M.Sc. — Econometric Methods in Finance, HEC Montréal",
+      fr: "M.Sc., Méthodes économétriques en finance (MATH60231), hiver 2026. Travail individuel.",
+      en: "M.Sc., Econometric Methods in Finance (MATH60231), winter 2026. Individual work.",
     },
     categorie: "Quantitatif",
     resultat: {
-      fr: "3 facteurs expliquant 86,9 % de la variance des rendements (5 devises, 2004-2023)",
-      en: "3 factors explaining 86.9% of return variance (5 currencies, 2004-2023)",
+      fr: "3 facteurs expliquent 86,9 % de la variance de 5 devises (2004 à 2023)",
+      en: "3 factors explain 86.9% of the variance of 5 currencies (2004 to 2023)",
     },
     description: {
-      fr: "Construction d'un modèle factoriel de risque de change par ACP, cadré comme mandat pour une société de gestion exposée au risque de change.",
-      en: "Built a PCA-based currency risk factor model, framed as a mandate for an asset manager exposed to FX risk.",
+      fr: "Un modèle de risque de change construit par ACP, cadré comme un mandat pour une société de gestion exposée aux devises : d’où vient le risque, et comment le mesurer.",
+      en: "An FX risk model built with PCA, framed as a mandate for an asset manager exposed to currencies: where the risk comes from, and how to measure it.",
     },
     details: {
       fr: [
-        "Extraction de 3 composantes principales par décomposition spectrale : Facteur Dollar, Liquidité Monétaire USD / Global Financial Cycle, Facteur Émergent / Commodités",
-        "Modèle de régression à 3 facteurs avec R² moyen de 79,97 %, validé contre le VIX, le taux 3 mois américain et le pétrole WTI",
-        "Tests de robustesse : ARCH-LM, correction des écarts-types par la méthode HC3 de White",
+        "Log-rendements de l’EUR, du JPY, du CAD, du MXN et du BRL, winsorisés à 1 % et 99 %, stationnarité validée par tests ADF.",
+        "Trois composantes extraites par décomposition spectrale et interprétées : facteur dollar, liquidité monétaire en USD (cycle financier mondial), facteur émergent et matières premières.",
+        "Validation contre le VIX, le taux américain à 3 mois et le WTI. Modèle à 3 facteurs retenu par critère BIC, avec un R² moyen de 79,97 %.",
+        "Robustesse : test ARCH-LM et écarts-types corrigés par la méthode HC3 de White.",
       ],
       en: [
-        "Extracted 3 principal components via spectral decomposition: Dollar Factor, USD Monetary Liquidity / Global Financial Cycle, Emerging / Commodities Factor",
-        "3-factor regression model with an average R² of 79.97%, validated against the VIX, the US 3-month rate and WTI crude",
-        "Robustness tests: ARCH-LM, White's HC3 standard error correction",
+        "Log returns of the EUR, JPY, CAD, MXN and BRL, winsorized at 1% and 99%, stationarity checked with ADF tests.",
+        "Three components extracted by spectral decomposition and interpreted: dollar factor, USD monetary liquidity (global financial cycle), emerging markets and commodities factor.",
+        "Validated against the VIX, the US 3-month rate and WTI. 3-factor model selected by BIC, with an average R² of 79.97%.",
+        "Robustness: ARCH-LM test and White’s HC3 corrected standard errors.",
       ],
     },
-    tags: {
+    methodes: {
       fr: ["ACP", "Facteurs macro", "Devises", "Économétrie"],
       en: ["PCA", "Macro factors", "Currencies", "Econometrics"],
     },
@@ -139,40 +70,41 @@ export const projets: Projet[] = [
   },
   {
     slug: "cad-usd-determinants",
-    code: "P/03",
-    icone: "oil",
     titre: {
       fr: "Déterminants macro-financiers du taux de change CAD/USD",
-      en: "Macro-financial determinants of the CAD/USD exchange rate",
+      en: "Macro-financial drivers of the CAD/USD exchange rate",
     },
+    contexte: { fr: "B.A.A., 2025", en: "B.B.A., 2025" },
     periode: {
-      fr: "M.Sc. — Introduction à l'économétrie, HEC Montréal (travail d'équipe de 4)",
-      en: "M.Sc. — Introduction to Econometrics, HEC Montréal (team of 4)",
+      fr: "B.A.A., Introduction à l’économétrie (ECON20806), automne 2025. Équipe de 4.",
+      en: "B.B.A., Introduction to Econometrics (ECON20806), fall 2025. Team of 4.",
     },
     categorie: "Quantitatif",
     resultat: {
-      fr: "R² ajusté de 0,639 sur 179 observations mensuelles (2010-2024)",
-      en: "Adjusted R² of 0.639 over 179 monthly observations (2010-2024)",
+      fr: "R² ajusté de 0,639 sur 179 observations mensuelles (2010 à 2024)",
+      en: "Adjusted R² of 0.639 over 179 monthly observations (2010 to 2024)",
     },
     description: {
-      fr: "Identification empirique des déterminants macro-financiers du CAD/USD par régression multiple, avec emphase sur l'effet du prix du pétrole.",
-      en: "Empirical identification of the macro-financial drivers of CAD/USD via multiple regression, with emphasis on the effect of oil prices.",
+      fr: "Le Canada est-il vraiment une pétro-devise ? Régression multiple sur données FRED pour isoler l’effet propre du pétrole sur le CAD/USD, une fois le dollar américain et l’appétit pour le risque contrôlés.",
+      en: "Is Canada really a petro-currency? A multiple regression on FRED data to isolate the effect of oil on CAD/USD once the US dollar and risk appetite are controlled for.",
     },
     details: {
       fr: [
-        "Modèle OLS multivarié (erreurs-types robustes HC1) : Dollar Index (+1 % USD → -0,79 % CAD, p<0,001), pétrole (+10 % pétrole → +0,23 % CAD, p=0,026), VIX significatif",
-        "Batterie de diagnostics : Breusch-Pagan et White, Ramsey RESET, VIF (toutes < 4)",
-        "Revue de littérature académique intégrée sur le statut de pétro-devise du Canada",
+        "MCO avec erreurs-types robustes HC1. Le Dollar Index domine : une hausse de 1 % du dollar américain va avec une baisse de 0,79 % du CAD (p < 0,001).",
+        "Le pétrole reste significatif : une hausse de 10 % va avec une hausse de 0,23 % du CAD (p = 0,026). Le VIX l’est aussi.",
+        "Diagnostics : Breusch-Pagan et White, Ramsey RESET, VIF (tous sous 4). L’extension non linéaire n’apporte rien de significatif.",
+        "Mon rôle : j’ai conçu la stratégie de tests, mené la rédaction et repris le code après le départ d’un coéquipier.",
       ],
       en: [
-        "Multivariate OLS model (HC1 robust standard errors): Dollar Index (+1% USD → -0.79% CAD, p<0.001), oil (+10% oil → +0.23% CAD, p=0.026), significant VIX",
-        "Diagnostic battery: Breusch-Pagan and White, Ramsey RESET, VIF (all < 4)",
-        "Integrated academic literature review on Canada's petro-currency status",
+        "OLS with HC1 robust standard errors. The Dollar Index dominates: a 1% rise in the US dollar goes with a 0.79% drop in CAD (p < 0.001).",
+        "Oil stays significant: a 10% rise goes with a 0.23% rise in CAD (p = 0.026). So does the VIX.",
+        "Diagnostics: Breusch-Pagan and White, Ramsey RESET, VIF (all below 4). The non-linear extension adds nothing significant.",
+        "My role: I designed the testing strategy, led the writing and took over the code after a teammate withdrew.",
       ],
     },
-    tags: {
-      fr: ["Macro", "Devises", "Pétro-devise", "OLS"],
-      en: ["Macro", "Currencies", "Petro-currency", "OLS"],
+    methodes: {
+      fr: ["MCO robustes", "Devises", "Pétro-devise", "Python"],
+      en: ["Robust OLS", "Currencies", "Petro-currency", "Python"],
     },
     document: "/documents/cad-usd-determinants.pdf",
     credits: {
@@ -181,114 +113,316 @@ export const projets: Projet[] = [
     },
   },
   {
-    slug: "blackberry-dcf",
-    code: "P/04",
-    icone: "dcf",
+    slug: "defi-bnc",
     titre: {
-      fr: "Stock pitch BlackBerry — analyse fondamentale",
-      en: "BlackBerry stock pitch — fundamental analysis",
+      fr: "Défi de gestion d’actifs BNC : marchés émergents et gouvernance",
+      en: "NBC asset management challenge: emerging markets and governance",
     },
-    periode: { fr: "B.A.A.", en: "B.B.A." },
-    categorie: "Valorisation",
+    contexte: { fr: "Stage FBNGP, 2025", en: "NBFWM internship, 2025" },
+    periode: {
+      fr: "Compétition inter-cohortes, cohorte financière de la Banque Nationale, 2025.",
+      en: "Inter-cohort competition, National Bank finance cohort, 2025.",
+    },
+    categorie: "Portefeuille",
     resultat: {
-      fr: "Cours cible défendu devant comité d'experts sectoriels",
-      en: "Target price defended before a panel of industry experts",
+      fr: "Alpha de 3 % sur la poche actions internationales et placements alternatifs (résultat d’équipe)",
+      en: "3% alpha on the international equities and alternatives sleeve (team result)",
     },
     description: {
-      fr: "Note de recherche buy-side complète : modèle DCF avec analyse de sensibilité, comparables boursiers et diagnostic stratégique.",
-      en: "Full buy-side research note: DCF model with sensitivity analysis, trading comparables and strategic diagnosis.",
+      fr: "Gestion en équipe d’un portefeuille multi-actifs simulé, avec une gouvernance du risque explicite. J’étais responsable de l’allocation aux marchés émergents et de la gouvernance de l’équipe.",
+      en: "Team management of a simulated multi-asset portfolio with explicit risk governance. I was responsible for the emerging markets allocation and the team’s governance.",
     },
     details: {
       fr: [
-        "Modèle DCF multi-scénarios avec tests de sensibilité (WACC, croissance terminale)",
-        "Comparables boursiers et diagnostic stratégique",
-        "Défense du cours cible devant un comité d'experts",
+        "Allocation aux marchés émergents : pondération par pays et par région.",
+        "Animation d’une réunion macro chaque lundi : mise à jour de la thèse et ajustement des décisions d’allocation.",
+        "Résultat d’équipe : alpha de 3 %, couverture delta-gamma sur la poche alternative, suivi de la VaR et du tracking error.",
       ],
       en: [
-        "Multi-scenario DCF model with sensitivity tests (WACC, terminal growth)",
-        "Trading comparables and strategic diagnosis",
-        "Target price defended before an expert panel",
+        "Emerging markets allocation: country and regional weights.",
+        "Ran a macro meeting every Monday: thesis updates and allocation adjustments.",
+        "Team result: 3% alpha, delta-gamma hedging on the alternatives sleeve, VaR and tracking error monitoring.",
       ],
     },
-    tags: {
-      fr: ["DCF", "Comparables", "Equity research"],
-      en: ["DCF", "Comparables", "Equity research"],
+    methodes: {
+      fr: ["Allocation d’actifs", "Marchés émergents", "Gouvernance", "Macro"],
+      en: ["Asset allocation", "Emerging markets", "Governance", "Macro"],
+    },
+    credits: {
+      fr: ["la cohorte de stagiaires FBNGP 2025"],
+      en: ["the 2025 NBFWM intern cohort"],
+    },
+  },
+  {
+    slug: "gamestop-robinhood",
+    titre: {
+      fr: "Performance et risque du trading de détail (GameStop et Robinhood)",
+      en: "Performance and risk of retail trading (GameStop and Robinhood)",
+    },
+    contexte: { fr: "M.Sc., 2026", en: "M.Sc., 2026" },
+    periode: {
+      fr: "M.Sc., Méthodes économétriques en finance (MATH60231), hiver 2026. Travail individuel.",
+      en: "M.Sc., Econometric Methods in Finance (MATH60231), winter 2026. Individual work.",
+    },
+    categorie: "Quantitatif",
+    resultat: {
+      fr: "32,18 % par an contre 21,86 % pour le S&P 500, mais une VaR à 1 % de -8,21 % contre -5,22 %",
+      en: "32.18% a year against 21.86% for the S&P 500, but a 1% VaR of -8.21% against -5.22%",
+    },
+    description: {
+      fr: "Un portefeuille synthétique qui réplique le comportement collectif des utilisateurs de Robinhood, comparé au S&P 500 en rendement et en risque de queue, puis un test : le short squeeze de GameStop était-il prévisible ?",
+      en: "A synthetic portfolio replicating the collective behaviour of Robinhood users, compared with the S&P 500 on returns and tail risk, then a test: was the GameStop short squeeze predictable?",
+    },
+    details: {
+      fr: [
+        "Portefeuille pondéré par le nombre de comptes détenteurs (données Robintrack), titres sous 1 $ exclus.",
+        "Ratio de Sharpe de 0,89 contre 0,75, validé par bootstrap (5 000 itérations). VaR et Expected Shortfall à 5 % et 1 %.",
+        "Modèle AR(4) retenu par AIC : il prévoyait +1,25 % par jour, la réalité a été +59,4 % par jour du 25 au 28 janvier 2021.",
+        "Lecture : la surperformance brute ressemble davantage à une prime de risque qu’à de l’alpha.",
+      ],
+      en: [
+        "Portfolio weighted by the number of holding accounts (Robintrack data), stocks under $1 excluded.",
+        "Sharpe ratio of 0.89 against 0.75, validated by bootstrap (5,000 iterations). VaR and Expected Shortfall at 5% and 1%.",
+        "AR(4) model selected by AIC: it forecast +1.25% a day, the actual move was +59.4% a day from January 25 to 28, 2021.",
+        "Takeaway: the raw outperformance looks more like a risk premium than alpha.",
+      ],
+    },
+    methodes: {
+      fr: ["VaR", "Bootstrap", "Risque de queue", "Python"],
+      en: ["VaR", "Bootstrap", "Tail risk", "Python"],
+    },
+    document: "/documents/gamestop-robinhood.pdf",
+  },
+  {
+    slug: "blackberry-dcf",
+    titre: {
+      fr: "Évaluation de BlackBerry : recommandation de vente",
+      en: "BlackBerry valuation: sell recommendation",
+    },
+    contexte: { fr: "B.A.A., 2024", en: "B.B.A., 2024" },
+    periode: {
+      fr: "B.A.A., HEC Montréal. Données de marché au 29 novembre 2024.",
+      en: "B.B.A., HEC Montréal. Market data as of November 29, 2024.",
+    },
+    categorie: "Valorisation",
+    resultat: {
+      fr: "Valeur intrinsèque de 1,00 $ contre 3,68 $ au marché",
+      en: "Intrinsic value of $1.00 against $3.68 in the market",
+    },
+    description: {
+      fr: "Évaluation de l’action par actualisation des flux disponibles aux actionnaires, sur un modèle de croissance en 3 phases, après une analyse du secteur (cybersécurité, IoT) et de l’entreprise.",
+      en: "Equity valuation by discounting free cash flow to equity, on a 3-phase growth model, after an analysis of the sector (cybersecurity, IoT) and the company.",
+    },
+    details: {
+      fr: [
+        "Modèle en 3 phases : forte croissance (2025 à 2029), transition (2030 à 2032), maturité dès 2033.",
+        "Rendement exigé de 11,74 % par le MEDAF (bêta de 1,20 contre le S&P/TSX).",
+        "Sensibilité : la valeur réagit bien plus au taux de croissance qu’au taux d’actualisation.",
+        "Recommandation de vente défendue devant un comité d’experts.",
+      ],
+      en: [
+        "3-phase model: high growth (2025 to 2029), transition (2030 to 2032), maturity from 2033.",
+        "Required return of 11.74% from the CAPM (beta of 1.20 against the S&P/TSX).",
+        "Sensitivity: the value reacts far more to the growth rate than to the discount rate.",
+        "Sell recommendation defended before an expert panel.",
+      ],
+    },
+    methodes: {
+      fr: ["DCF", "MEDAF", "Analyse de sensibilité"],
+      en: ["DCF", "CAPM", "Sensitivity analysis"],
     },
     document: "/documents/blackberry-dcf.pdf",
   },
   {
     slug: "dollarama-esg",
-    code: "P/05",
-    icone: "esg",
     titre: {
-      fr: "Stock pitch ESG — Dollarama",
-      en: "ESG stock pitch — Dollarama",
+      fr: "Dollarama : thèse d’achat avec intégration ESG",
+      en: "Dollarama: buy thesis with ESG integration",
     },
-    periode: { fr: "B.A.A. — 2e place", en: "B.B.A. — 2nd place" },
+    contexte: { fr: "Compétition, 2026", en: "Competition, 2026" },
+    periode: {
+      fr: "Compétition de stock pitch, Club IRQ et Finance Montréal, février 2026.",
+      en: "Stock pitch competition, Club IRQ and Finance Montréal, February 2026.",
+    },
     categorie: "Valorisation",
     resultat: {
-      fr: "2e place devant jury Club IRQ et Finance Montréal",
-      en: "2nd place before a Club IRQ and Finance Montréal jury",
+      fr: "2e place. Cible de 210,19 $ contre 188,42 $ au marché",
+      en: "2nd place. Target of $210.19 against $188.42 in the market",
     },
     description: {
-      fr: "Thèse d'investissement intégrant des critères ESG, défendue devant un jury de professionnels de l'industrie.",
-      en: "Investment thesis integrating ESG criteria, defended before a jury of industry professionals.",
+      fr: "Une thèse d’achat qui tient sur deux piliers : l’expansion de Dollarcity en Amérique latine et une performance ESG solide face aux concurrents. Défendue devant un jury de professionnels.",
+      en: "A buy thesis resting on two pillars: Dollarcity’s expansion in Latin America and solid ESG performance against peers. Defended before a jury of professionals.",
     },
     details: {
       fr: [
-        "Intégration de critères ESG dans la thèse d'investissement",
-        "Défense devant jury du Club IRQ et de Finance Montréal",
-        "2e place de la compétition",
+        "Modèle d’affaires : stratégie multi-prix, importation directe, plus de 1 700 magasins.",
+        "ESG sur les trois piliers : intensité carbone de 14,4 tCO2e par M$ contre 22,5 pour Dollar Tree, 73 % d’administrateurs indépendants.",
+        "Dollarcity (participation de 50,1 %) vise 850 magasins d’ici 2029.",
+        "Évaluation par DCF et recommandation d’achat.",
       ],
       en: [
-        "ESG criteria integrated into the investment thesis",
-        "Defended before a Club IRQ and Finance Montréal jury",
-        "2nd place in the competition",
+        "Business model: multi-price strategy, direct sourcing, more than 1,700 stores.",
+        "ESG across all three pillars: carbon intensity of 14.4 tCO2e per $M against 22.5 for Dollar Tree, 73% independent directors.",
+        "Dollarcity (50.1% stake) targets 850 stores by 2029.",
+        "DCF valuation and buy recommendation.",
       ],
     },
-    tags: {
-      fr: ["ESG", "Equity research", "Pitch"],
-      en: ["ESG", "Equity research", "Pitch"],
+    methodes: {
+      fr: ["DCF", "ESG", "Recherche actions"],
+      en: ["DCF", "ESG", "Equity research"],
     },
     document: "/documents/dollarama-esg.pdf",
   },
   {
-    slug: "gamestop-robinhood",
-    code: "P/06",
-    icone: "retail",
+    slug: "fiscalite-inegalites",
     titre: {
-      fr: "Analyse de la performance et du risque du trading retail (GameStop/Robinhood)",
-      en: "Performance and risk analysis of retail trading (GameStop/Robinhood)",
+      fr: "Hausses d’impôt et inégalités au Québec, en Ontario et en Alberta",
+      en: "Tax increases and inequality in Quebec, Ontario and Alberta",
     },
+    contexte: { fr: "B.A.A.", en: "B.B.A." },
     periode: {
-      fr: "M.Sc. — Méthodes économétriques en finance, HEC Montréal",
-      en: "M.Sc. — Econometric Methods in Finance, HEC Montréal",
+      fr: "B.A.A., Politique de finance publique (PFP 20815).",
+      en: "B.B.A., Public Finance Policy (PFP 20815).",
     },
-    categorie: "Quantitatif",
+    categorie: "Économie appliquée",
     resultat: {
-      fr: "Rendement annualisé de 32,18 % (vs 21,86 % S&P 500), mais VaR 1 % de -8,21 % (vs -5,22 %)",
-      en: "Annualized return of 32.18% (vs 21.86% S&P 500), but 1% VaR of -8.21% (vs -5.22%)",
+      fr: "En Alberta, la part du revenu du top 0,1 % passe de 9,4 % à 4,0 % entre 2015 et 2020",
+      en: "In Alberta, the top 0.1% income share falls from 9.4% to 4.0% between 2015 and 2020",
     },
     description: {
-      fr: "Construction d'un portefeuille synthétique répliquant le comportement collectif des utilisateurs Robinhood, comparaison de performance et de risque de queue contre le S&P 500, puis test de la prévisibilité de l'anomalie GameStop.",
-      en: "Built a synthetic portfolio replicating the collective behaviour of Robinhood users, compared performance and tail risk against the S&P 500, then tested the predictability of the GameStop anomaly.",
+      fr: "Les hausses des taux d’imposition sur les hauts revenus ont-elles réduit les inégalités entre 2010 et 2020 ? Comparaison de trois provinces, des barèmes marginaux jusqu’aux parts de revenu des plus riches.",
+      en: "Did higher tax rates on top incomes reduce inequality between 2010 and 2020? A comparison of three provinces, from marginal tax schedules to the income shares of the richest.",
     },
     details: {
       fr: [
-        "Portefeuille pondéré par le nombre de comptes détenteurs (données Robintrack), comparé au S&P 500",
-        "Ratio de Sharpe validé par bootstrap (5 000 itérations), VaR et Expected Shortfall à 1 % / 5 %",
-        "Modèle AR(4) testé sur le short squeeze GameStop : prévision de +1,25 %/jour vs réalité de +59,4 %/jour (25-28 janvier 2021)",
+        "Barèmes marginaux combinés fédéral et provincial en 2010, 2015, 2016 et 2020, dont la réforme fédérale de 2016.",
+        "Parts du revenu avant et après impôt des top 0,1 %, 1 %, 5 % et 10 % (données HIDB), et courbes de concentration de l’impôt.",
+        "L’Alberta est la seule à avoir changé de structure, en quittant le taux unique en 2015.",
+        "Prudence sur la causalité : le choc pétrolier de la même période explique aussi une partie de la baisse.",
       ],
       en: [
-        "Portfolio weighted by the number of holding accounts (Robintrack data), compared to the S&P 500",
-        "Sharpe ratio validated via bootstrap (5,000 iterations), VaR and Expected Shortfall at 1% / 5%",
-        "AR(4) model tested on the GameStop short squeeze: forecast of +1.25%/day vs actual +59.4%/day (January 25-28, 2021)",
+        "Combined federal and provincial marginal tax schedules in 2010, 2015, 2016 and 2020, including the 2016 federal reform.",
+        "Pre- and after-tax income shares of the top 0.1%, 1%, 5% and 10% (HIDB data), and tax concentration curves.",
+        "Alberta is the only province that changed structure, leaving its flat tax in 2015.",
+        "Caution on causality: the oil shock of the same period also explains part of the decline.",
       ],
     },
-    tags: {
-      fr: ["VaR", "Bootstrap", "Risque de queue", "Python"],
-      en: ["VaR", "Bootstrap", "Tail risk", "Python"],
+    methodes: {
+      fr: ["Fiscalité", "Inégalités", "Politique publique"],
+      en: ["Taxation", "Inequality", "Public policy"],
     },
-    document: "/documents/gamestop-robinhood.pdf",
+  },
+  {
+    slug: "frais-scolarite",
+    titre: {
+      fr: "Frais de scolarité et rendement de l’éducation au Québec",
+      en: "Tuition fees and the return to education in Quebec",
+    },
+    contexte: { fr: "B.A.A.", en: "B.B.A." },
+    periode: {
+      fr: "B.A.A., Politique de finance publique (PFP 20815).",
+      en: "B.B.A., Public Finance Policy (PFP 20815).",
+    },
+    categorie: "Économie appliquée",
+    resultat: {
+      fr: "Rendement privé de 9,6 % par an pour un baccalauréat",
+      en: "Private return of 9.6% a year for a bachelor’s degree",
+    },
+    description: {
+      fr: "Un modèle de capital humain appliqué au financement des universités québécoises : ce que rapporte un diplôme, et quelle part des coûts les étudiants devraient payer.",
+      en: "A human capital model applied to the funding of Quebec universities: what a degree pays, and what share of the cost students should bear.",
+    },
+    details: {
+      fr: [
+        "Coût de fonctionnement par étudiant d’environ 11 950 $ en 2022-2023, en dollars constants.",
+        "Part des frais payée par les étudiants autour de 47,6 %, en hausse depuis 2018-2019.",
+        "Revenus de carrière actualisés (cégep contre baccalauréat) pour dériver le rendement privé, puis calibration du modèle.",
+        "Le baccalauréat complet ressort comme le niveau d’éducation socialement optimal.",
+      ],
+      en: [
+        "Operating cost per student of about $11,950 in 2022-2023, in constant dollars.",
+        "Share of costs paid by students around 47.6%, up since 2018-2019.",
+        "Discounted career earnings (CEGEP against bachelor’s) to derive the private return, then model calibration.",
+        "A full bachelor’s degree comes out as the socially optimal level of education.",
+      ],
+    },
+    methodes: {
+      fr: ["Capital humain", "Calibration", "Politique publique"],
+      en: ["Human capital", "Calibration", "Public policy"],
+    },
+  },
+
+  // En cours
+  {
+    slug: "marches-predictifs-macro",
+    titre: {
+      fr: "Marchés prédictifs comme outil de couverture macro",
+      en: "Prediction markets as a macro hedging tool",
+    },
+    contexte: { fr: "Projet supervisé", en: "Supervised project" },
+    periode: {
+      fr: "Projet supervisé de M.Sc. avec le prof. Anthony Sanford, commencé en décembre 2026.",
+      en: "M.Sc. supervised project with Prof. Anthony Sanford, started in December 2026.",
+    },
+    categorie: "Quantitatif",
+    statut: "En cours",
+    resultat: {
+      fr: "Polymarket et Kalshi face à l’or, au pétrole et aux taux",
+      en: "Polymarket and Kalshi against gold, oil and rates",
+    },
+    description: {
+      fr: "Les probabilités affichées par les marchés prédictifs peuvent-elles servir de signal, voire de couverture, pour des positions sur l’or, le pétrole et les taux ? Volet empirique, à partir de données.",
+      en: "Can the probabilities shown by prediction markets serve as a signal, or even a hedge, for positions in gold, oil and rates? An empirical, data-driven project.",
+    },
+    details: {
+      fr: [
+        "Revue de la littérature sur les marchés prédictifs comme source d’information macro.",
+        "Limite à mesurer : l’historique court et l’instabilité des contrats compliquent un test rigoureux, ce qui peut cantonner ces marchés à un rôle d’information plutôt que de couverture directe.",
+      ],
+      en: [
+        "Literature review on prediction markets as a source of macro information.",
+        "A limit to measure: short history and unstable contracts make rigorous testing hard, which may confine these markets to an information role rather than direct hedging.",
+      ],
+    },
+    methodes: {
+      fr: ["Marchés prédictifs", "Macro", "Actifs tangibles"],
+      en: ["Prediction markets", "Macro", "Tangible assets"],
+    },
+  },
+  {
+    slug: "cfa-research-challenge",
+    titre: {
+      fr: "CFA Institute Research Challenge",
+      en: "CFA Institute Research Challenge",
+    },
+    contexte: { fr: "Compétition, 2026-2027", en: "Competition, 2026-2027" },
+    periode: {
+      fr: "Équipe représentant HEC Montréal, édition 2026-2027.",
+      en: "Team representing HEC Montréal, 2026-2027 edition.",
+    },
+    categorie: "Valorisation",
+    statut: "En cours",
+    resultat: {
+      fr: "Finale locale le 24 février 2027",
+      en: "Local final on February 24, 2027",
+    },
+    description: {
+      fr: "Sélectionné pour représenter HEC Montréal. En équipe, nous produisons un rapport de recherche actions sur une société canadienne cotée, puis nous le défendons devant un jury de professionnels.",
+      en: "Selected to represent HEC Montréal. As a team, we produce an equity research report on a listed Canadian company, then defend it before a jury of professionals.",
+    },
+    details: {
+      fr: [
+        "Journée des analystes le 19 novembre 2026.",
+        "Rapport écrit, puis présentation devant le jury à la finale locale.",
+      ],
+      en: [
+        "Analyst Day on November 19, 2026.",
+        "Written report, then a presentation to the jury at the local final.",
+      ],
+    },
+    methodes: {
+      fr: ["Recherche actions", "Évaluation", "Travail d’équipe"],
+      en: ["Equity research", "Valuation", "Teamwork"],
+    },
   },
 ];

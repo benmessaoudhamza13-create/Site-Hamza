@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, FileDown } from "lucide-react";
-import SectionHeader from "@/components/SectionHeader";
+import { Search } from "lucide-react";
 import type { NoteMeta } from "@/lib/revue";
 import { useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
@@ -12,119 +11,93 @@ export default function RevueIndex({ notes }: { notes: NoteMeta[] }) {
   const t = useT();
   const [q, setQ] = useState("");
 
-  const norm = (s: string) => s.toLowerCase();
-  const matches = (n: NoteMeta) => {
-    const needle = norm(q.trim());
-    if (!needle) return true;
-    return [n.titre, n.sousTitre ?? "", n.resume, n.categorie, n.dateLabel].some((s) =>
-      norm(s).includes(needle),
-    );
-  };
+  const needle = q.trim().toLowerCase();
+  const matches = (n: NoteMeta) =>
+    !needle ||
+    [n.titre, n.sousTitre ?? "", n.resume, n.categorie, n.dateLabel].some((s) => s.toLowerCase().includes(needle));
 
   const [latest, ...rest] = notes;
   const showLatest = latest ? matches(latest) : false;
   const archive = rest.filter(matches);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-      <SectionHeader
-        eyebrow={t(ui.revue.eyebrow)}
-        title={t(ui.revue.title)}
-        aside={
-          notes.length > 1 ? (
-            <label className="relative block w-full sm:w-64">
-              <Search
-                size={14}
-                strokeWidth={1.75}
-                aria-hidden
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim"
-              />
-              <input
-                type="search"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={t(ui.revue.search)}
-                className="w-full rounded-full border rule bg-card py-2 pl-9 pr-4 font-mono text-xs tracking-wide text-text placeholder:text-dim focus:border-accent focus:outline-none"
-              />
-            </label>
-          ) : null
-        }
-      />
-      <p className="mb-10 max-w-2xl text-sm leading-relaxed text-dim">{t(ui.revue.intro)}</p>
+    <div className="mx-auto w-full max-w-6xl px-5 pt-14 sm:px-8 md:pt-20">
+      <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        <div className="max-w-3xl">
+          <h1 className="h1">{t(ui.revue.title)}</h1>
+          <p className="lead mt-5">{t(ui.revue.intro)}</p>
+        </div>
+        {notes.length > 1 ? (
+          <label className="relative block w-full sm:w-72">
+            <span className="sr-only">{t(ui.revue.search)}</span>
+            <Search size={15} strokeWidth={1.6} aria-hidden className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-ink-3" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={t(ui.revue.search)}
+              className="w-full border-b border-rule-strong bg-transparent py-2 pl-6 text-[0.9375rem] placeholder:text-ink-3 focus:border-ink focus:outline-none"
+            />
+          </label>
+        ) : null}
+      </header>
 
       {latest && showLatest ? (
-        <Link href={`/revue/${latest.slug}`} className="featured group block p-7 md:p-9" data-reveal>
-          <span className="halo" />
-          <div className="relative flex flex-wrap items-center gap-3">
-            <p className="eyebrow">
-              {t(ui.revue.latest)} — {latest.dateLabel}
+        <article className="mt-14 grid gap-x-14 gap-y-8 border-t-2 border-ink pt-6 md:grid-cols-12">
+          <div className={latest.image ? "md:col-span-7" : "md:col-span-12"}>
+            <p className="meta num">
+              {t(ui.revue.latest)}. {latest.dateLabel}. {latest.minutes} {t(ui.revue.minutes)}
             </p>
-            <span className="chip chip-gold">{latest.categorie}</span>
+            <h2 className="h1 mt-3">
+              <Link href={`/revue/${latest.slug}`} className="hover:text-green">
+                {latest.titre}
+              </Link>
+            </h2>
+            {latest.sousTitre ? <p className="lead mt-3 italic">{latest.sousTitre}</p> : null}
+            <p className="reading mt-5 max-w-xl text-ink-2">{latest.resume}</p>
+            <p className="mt-6 flex flex-wrap gap-3">
+              <Link href={`/revue/${latest.slug}`} className="btn btn-primary">
+                {t(ui.revue.read)}
+              </Link>
+              {latest.pdf ? (
+                <a href={latest.pdf} download className="btn btn-plain">
+                  {t(ui.revue.download)}
+                </a>
+              ) : null}
+            </p>
           </div>
-          <h3 className="relative mt-4 max-w-2xl font-display text-2xl italic leading-snug md:text-3xl">
-            {latest.titre}
-          </h3>
-          {latest.sousTitre ? (
-            <p className="relative mt-2 max-w-2xl font-display text-lg text-[var(--gold-soft)]">
-              {latest.sousTitre}
-            </p>
+          {latest.image ? (
+            <Link href={`/revue/${latest.slug}`} tabIndex={-1} aria-hidden className="block md:col-span-5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={latest.image} alt="" className="w-full border-y border-rule bg-surface px-3 py-5" />
+            </Link>
           ) : null}
-          <p className="relative mt-4 max-w-2xl text-[var(--text-on-dark-dim)]">{latest.resume}</p>
-          <div className="relative mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span className="link-arrow meta text-[var(--gold-soft)]">
-              {t(ui.revue.read)} <span className="arrow">→</span>
-            </span>
-            <span className="label">
-              {latest.minutes} {t(ui.revue.minutes)}
-            </span>
-            {latest.pdf ? (
-              <span className="label inline-flex items-center gap-1.5">
-                <FileDown size={12} strokeWidth={1.6} aria-hidden /> PDF
-              </span>
-            ) : null}
-          </div>
-        </Link>
+        </article>
       ) : null}
 
       {archive.length > 0 ? (
-        <>
-          <p className="eyebrow mt-12 mb-5">{t(ui.revue.archive)}</p>
-          <div className="grid gap-4 md:grid-cols-2">
-            {archive.map((n, i) => (
-              <Link
-                key={n.slug}
-                href={`/revue/${n.slug}`}
-                className="card group flex flex-col justify-between p-6"
-                data-reveal
-                style={{ "--reveal-delay": `${Math.min(i, 5) * 60}ms` } as React.CSSProperties}
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <p className="label text-accent">{n.dateLabel}</p>
-                    <span className="chip">{n.categorie}</span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl italic leading-snug transition-colors duration-200 group-hover:text-accent">
-                    {n.titre}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-dim">{n.resume}</p>
-                </div>
-                <div className="mt-5 flex items-center justify-between gap-4">
-                  <span className="link-arrow meta text-dim group-hover:text-accent">
-                    {t(ui.revue.read)} <span className="arrow">→</span>
-                  </span>
-                  <span className="label">
-                    {n.minutes} {t(ui.revue.minutes)}
-                  </span>
-                </div>
-              </Link>
+        <section className="mt-16" aria-labelledby="archive">
+          <h2 id="archive" className="section-label border-b-2 border-ink pb-2">
+            {t(ui.revue.archive)}
+          </h2>
+          <ul>
+            {archive.map((n) => (
+              <li key={n.slug} className="border-b border-rule">
+                <Link
+                  href={`/revue/${n.slug}`}
+                  className="index-row -mx-2 grid gap-x-8 gap-y-1 px-2 py-5 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)]"
+                >
+                  <span className="meta num pt-1">{n.dateLabel}</span>
+                  <span className="index-title serif text-[1.25rem] font-[500] leading-snug">{n.titre}</span>
+                  <span className="small">{n.resume}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-        </>
+          </ul>
+        </section>
       ) : null}
 
-      {!showLatest && archive.length === 0 ? (
-        <p className="label py-10 text-center">{t(ui.revue.noResult)}</p>
-      ) : null}
+      {!showLatest && archive.length === 0 ? <p className="small py-10">{t(ui.revue.noResult)}</p> : null}
     </div>
   );
 }

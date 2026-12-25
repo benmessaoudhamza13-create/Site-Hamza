@@ -1,190 +1,121 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { projets } from "@/data/projets";
 import type { NoteMeta } from "@/lib/revue";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
-import Skyline from "@/components/Skyline";
-import ProjectSketch from "@/components/ProjectSketch";
 import CvButton from "@/components/CvButton";
+import NowPanel from "@/components/NowPanel";
 
-const highlights = projets.filter((p) => p.statut !== "En cours").slice(0, 6);
+const completed = projets.filter((p) => p.statut !== "En cours");
+const highlights = completed.slice(0, 6);
 
 export default function HomeView({ notes }: { notes: NoteMeta[] }) {
   const t = useT();
-  const [featured, ...others] = notes;
+  const { lang } = useLang();
+  const [featured] = notes;
 
   return (
     <>
-      {/* HERO — bandeau sombre, skyline gravé en or */}
-      <section className="band-dark overflow-hidden">
-        <div className="mx-auto max-w-6xl px-6 pt-20 md:pt-28">
-          <span aria-hidden className="mb-8 block h-px w-16 bg-gold" />
-          <h1 className="max-w-3xl font-display text-4xl italic leading-[1.08] tracking-tight md:text-6xl lg:text-7xl">
-            {t(ui.hero.title)}
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-dim md:text-xl">
-            {t(ui.hero.lead)}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Link href="/projets" className="btn btn-gold">
+      {/* Ouverture */}
+      <section className="mx-auto grid w-full max-w-6xl gap-x-14 gap-y-14 px-5 pb-20 pt-14 sm:px-8 md:grid-cols-12 md:pt-24">
+        <div className="md:col-span-7">
+          <h1 className="display">{t(ui.hero.title)}</h1>
+          <p className="lead mt-7 max-w-[36rem]">{t(ui.hero.lead)}</p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link href="/projets" className="btn btn-primary">
               {t(ui.hero.ctaProjects)}
             </Link>
-            <CvButton className="btn btn-ghost-light" />
-            <Link
-              href="/revue"
-              className="link-arrow meta ml-2 text-dim transition-colors duration-200 hover:text-[var(--gold-soft)]"
-            >
-              {t(ui.hero.ctaMacro)} <span className="arrow">→</span>
-            </Link>
+            <CvButton />
           </div>
         </div>
-        <div className="pointer-events-none mx-auto -mt-2 max-w-7xl md:-mt-12">
-          <Skyline className="skyline w-full opacity-70" />
+        <div className="md:col-span-5 md:pt-2">
+          <NowPanel />
         </div>
       </section>
 
-      {/* TRAVAUX CHOISIS */}
-      <section>
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <div className="mb-10 flex items-end justify-between gap-4" data-reveal>
-            <div>
-              <p className="eyebrow">{t(ui.home.selectionEyebrow)}</p>
-              <h2 className="mt-4 font-display text-3xl tracking-tight md:text-4xl">
-                {t(ui.home.selectionTitle)}
-              </h2>
-            </div>
-            <Link
-              href="/projets"
-              className="link-arrow meta hidden text-dim transition-colors duration-200 hover:text-accent md:inline-flex"
-            >
-              {t(ui.home.seeAll)} <span className="arrow">→</span>
-            </Link>
-          </div>
-
-          {/* Rangée défilante : déborde jusqu'au bord de l'écran, sans masque */}
-          <div className="-mx-6" data-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
-            <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 py-3 scroll-px-6">
-              {highlights.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/projets#${p.slug}`}
-                  className="card group relative flex h-[300px] w-[280px] shrink-0 snap-start flex-col justify-between overflow-hidden p-6 sm:w-[300px]"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="tile tile-lg">
-                      <ProjectSketch icone={p.icone} className="h-6 w-6" />
-                    </span>
-                    <ArrowUpRight
-                      size={18}
-                      strokeWidth={1.6}
-                      aria-hidden
-                      className="text-dim opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-hover:opacity-100"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xl leading-snug">{t(p.titre)}</h3>
-                    <p className="meta mt-3 text-accent">{t(p.resultat)}</p>
-                  </div>
-
-                  {/* Aperçu au survol */}
-                  <div className="absolute inset-x-0 bottom-0 translate-y-full border-t rule bg-card/95 p-5 backdrop-blur-sm transition-transform duration-300 ease-[var(--ease)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
-                    <p className="text-sm leading-relaxed text-dim">{t(p.description)}</p>
-                    <span className="link-arrow meta mt-3 text-accent">
-                      {t(ui.home.seeMore)} <span className="arrow">→</span>
-                    </span>
-                  </div>
-                </Link>
-              ))}
-              {/* Respiration en fin de rangée : la dernière carte ne colle pas au bord */}
-              <span aria-hidden className="w-1 shrink-0" />
-            </div>
-          </div>
-
-          <Link
-            href="/projets"
-            className="link-arrow meta mt-4 text-dim transition-colors duration-200 hover:text-accent md:hidden"
-          >
-            {t(ui.home.seeAll)} <span className="arrow">→</span>
+      {/* Projets */}
+      <section className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t-2 border-ink pt-4">
+          <h2 className="h2">{t(ui.home.projectsTitle)}</h2>
+          <Link href="/projets" className="link small">
+            {t(ui.home.allProjects)} ({completed.length})
           </Link>
         </div>
+        <p className="small mt-2 max-w-xl">{t(ui.home.projectsIntro)}</p>
+
+        <div className="mt-8">
+          <div className="meta hidden grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_9.5rem] gap-x-8 border-b border-rule pb-2 md:grid">
+            <span>{t(ui.home.colProject)}</span>
+            <span>{t(ui.home.colResult)}</span>
+            <span className="text-right">{t(ui.home.colContext)}</span>
+          </div>
+          <ul>
+            {highlights.map((p) => (
+              <li key={p.slug} className="border-b border-rule">
+                <Link
+                  href={`/projets#${p.slug}`}
+                  className="index-row -mx-2 grid gap-x-8 gap-y-1 px-2 py-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_9.5rem] md:py-5"
+                >
+                  <span className="index-title serif text-[1.1875rem] font-[500] leading-snug">{t(p.titre)}</span>
+                  <span className="small">{t(p.resultat)}</span>
+                  <span className="meta md:text-right">{t(p.contexte)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* REVUE MACRO */}
-      <section className="border-t rule">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <div className="mb-10 flex items-end justify-between gap-4" data-reveal>
-            <div>
-              <p className="eyebrow">{t(ui.home.macroEyebrow)}</p>
-              <h2 className="mt-4 font-display text-3xl tracking-tight md:text-4xl">
-                {t(ui.home.macroTitle)}
-              </h2>
-            </div>
-            <Link
-              href="/revue"
-              className="link-arrow meta hidden text-dim transition-colors duration-200 hover:text-accent md:inline-flex"
-            >
-              {t(ui.home.allReviews)} <span className="arrow">→</span>
+      {/* Revue macro */}
+      {featured ? (
+        <section className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t-2 border-ink pt-4">
+            <h2 className="h2">{t(ui.home.revueTitle)}</h2>
+            <Link href="/revue" className="link small">
+              {t(ui.home.allNotes)}
             </Link>
           </div>
 
-          {featured ? (
-            <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
+          <article className="mt-8 grid gap-x-14 gap-y-8 md:grid-cols-12">
+            {featured.image ? (
               <Link
                 href={`/revue/${featured.slug}`}
-                className="featured group flex flex-col justify-between p-7 md:p-9"
-                data-reveal
-                style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+                className="group block md:col-span-5"
+                aria-label={featured.titre}
+                tabIndex={-1}
               >
-                <span className="halo" />
-                <div className="relative">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <p className="eyebrow">
-                      {t(ui.home.featured)} — {featured.dateLabel}
-                    </p>
-                    <span className="chip chip-gold">{featured.categorie}</span>
-                  </div>
-                  <h3 className="mt-4 font-display text-2xl italic leading-snug md:text-3xl">{featured.titre}</h3>
-                  {featured.sousTitre ? (
-                    <p className="mt-2 font-display text-lg text-[var(--gold-soft)]">{featured.sousTitre}</p>
-                  ) : null}
-                  <p className="mt-4 max-w-xl text-[var(--text-on-dark-dim)]">{featured.resume}</p>
-                </div>
-                <span className="link-arrow meta relative mt-8 text-[var(--gold-soft)]">
-                  {t(ui.home.readReview)} <span className="arrow">→</span>
-                </span>
+                {/* Schéma SVG statique : <img> natif suffit */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={featured.image}
+                  alt=""
+                  className="w-full border-y border-rule bg-surface px-3 py-5 transition-opacity duration-200 group-hover:opacity-90"
+                />
               </Link>
-
-              <div className="flex flex-col gap-4" data-reveal style={{ "--reveal-delay": "160ms" } as React.CSSProperties}>
-                {others.slice(0, 2).map((n) => (
-                  <Link key={n.slug} href={`/revue/${n.slug}`} className="card group flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <p className="label text-accent">{n.dateLabel}</p>
-                      <h3 className="mt-2 font-display text-lg italic leading-snug transition-colors duration-200 group-hover:text-accent">
-                        {n.titre}
-                      </h3>
-                    </div>
-                    <span className="link-arrow meta mt-4 text-dim group-hover:text-accent">
-                      {t(ui.home.readReview)} <span className="arrow">→</span>
-                    </span>
-                  </Link>
-                ))}
-                {others.length === 0 ? (
-                  <div className="label flex flex-1 items-center justify-center rounded-[var(--radius-card)] border border-dashed rule p-6 text-center">
-                    {t(ui.home.moreSoon)}
-                  </div>
-                ) : null}
-              </div>
+            ) : null}
+            <div className={featured.image ? "md:col-span-7" : "md:col-span-12"}>
+              <p className="meta num">
+                {featured.dateLabel}. {featured.minutes} {t(ui.revue.minutes)}
+              </p>
+              <h3 className="h2 mt-2">
+                <Link href={`/revue/${featured.slug}`} className="hover:text-green">
+                  {featured.titre}
+                </Link>
+              </h3>
+              {featured.sousTitre ? <p className="lead mt-2 italic">{featured.sousTitre}</p> : null}
+              <p className="reading mt-4 max-w-xl text-ink-2">{featured.resume}</p>
+              <p className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                <Link href={`/revue/${featured.slug}`} className="link font-medium">
+                  {t(ui.home.readNote)}
+                </Link>
+                {lang === "en" ? <span className="meta">{t(ui.home.frenchOnly)}</span> : null}
+              </p>
             </div>
-          ) : (
-            <p className="label py-10 text-center" data-reveal>
-              {t(ui.home.moreSoon)}
-            </p>
-          )}
-        </div>
-      </section>
+          </article>
+        </section>
+      ) : null}
     </>
   );
 }

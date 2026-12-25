@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const note = getNote(slug);
   if (!note) return {};
-  const title = `${note.titre} — Revue macro`;
+  const title = `${note.titre}, revue macro`;
   return {
     title,
     description: note.resume,

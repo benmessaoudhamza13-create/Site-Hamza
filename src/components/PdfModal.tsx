@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X, Download, ExternalLink, Printer, Share2, Check } from "lucide-react";
+import { X, Download, ExternalLink, Printer, Link2, Check } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { ui } from "@/i18n/ui";
 
@@ -21,27 +21,30 @@ export default function PdfModal({
 }) {
   const t = useT();
   const frame = useRef<HTMLIFrameElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!open) return;
+    const previous = document.activeElement as HTMLElement | null;
+    closeBtn.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
+    const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      document.body.style.overflow = overflow;
+      previous?.focus?.();
     };
   }, [open, onClose]);
 
   if (!open) return null;
 
-  // Masque la barre d'outils du lecteur PDF intégré (Chrome/Edge) pour un
-  // rendu « document » plutôt que « fichier ».
-  const viewerSrc = `${src}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`;
+  // Masque la barre du lecteur PDF intégré (Chrome, Edge).
+  const viewerSrc = `${src}#toolbar=0&navpanes=0&view=FitH`;
 
   const print = () => {
     try {
@@ -55,16 +58,9 @@ export default function PdfModal({
     window.open(src, "_blank", "noopener");
   };
 
-  const share = async () => {
-    const url = new URL(src, window.location.origin).toString();
+  const copyLink = async () => {
     try {
-      if (navigator.share) {
-        await navigator.share({ title, url });
-        return;
-      }
-    } catch {}
-    try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(new URL(src, window.location.origin).toString());
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {}
@@ -72,66 +68,55 @@ export default function PdfModal({
 
   return (
     <div
-      className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-[rgba(14,28,23,0.72)] p-3 backdrop-blur-md md:p-8"
+      className="opening fixed inset-0 z-50 flex items-center justify-center bg-[rgba(23,33,28,0.62)] p-2 md:p-8"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="rise-in relative flex h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-[var(--radius-card)] bg-paper-2 shadow-[var(--shadow-modal)]"
+        className="flex h-[94vh] w-full max-w-3xl flex-col overflow-hidden bg-surface shadow-[0_30px_80px_rgba(23,33,28,0.35)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Barre sobre : titre à gauche, actions à droite */}
-        <div className="flex items-center justify-between gap-4 border-b rule bg-card/70 px-4 py-2.5 backdrop-blur-sm md:px-5">
-          <div className="flex min-w-0 items-center gap-4">
+        <div className="flex items-center justify-between gap-3 border-b border-rule px-3 py-2 md:px-4">
+          <div className="flex min-w-0 items-center gap-3">
             {toolbar}
-            <p className="truncate font-display text-base">{title}</p>
+            <p className="serif truncate text-base font-[560]">{title}</p>
           </div>
-          <div className="flex shrink-0 items-center gap-0.5">
+          <div className="flex shrink-0 items-center">
             <a href={src} download className="icon-btn" title={t(ui.pdf.download)} aria-label={t(ui.pdf.download)}>
               <Download size={17} strokeWidth={1.6} />
             </a>
-            <button type="button" onClick={print} className="icon-btn" title={t(ui.pdf.print)} aria-label={t(ui.pdf.print)}>
+            <button type="button" onClick={print} className="icon-btn hidden sm:inline-flex" title={t(ui.pdf.print)} aria-label={t(ui.pdf.print)}>
               <Printer size={17} strokeWidth={1.6} />
             </button>
             <button
               type="button"
-              onClick={share}
+              onClick={copyLink}
               className="icon-btn"
               title={copied ? t(ui.pdf.copied) : t(ui.pdf.share)}
-              aria-label={t(ui.pdf.share)}
+              aria-label={copied ? t(ui.pdf.copied) : t(ui.pdf.share)}
             >
-              {copied ? <Check size={17} strokeWidth={1.8} className="text-accent" /> : <Share2 size={17} strokeWidth={1.6} />}
+              {copied ? <Check size={17} strokeWidth={1.8} className="text-green" /> : <Link2 size={17} strokeWidth={1.6} />}
             </button>
-            <a href={src} target="_blank" rel="noreferrer" className="icon-btn" title={t(ui.pdf.fullscreen)} aria-label={t(ui.pdf.fullscreen)}>
+            <a href={src} target="_blank" rel="noreferrer" className="icon-btn" title={t(ui.pdf.newTab)} aria-label={t(ui.pdf.newTab)}>
               <ExternalLink size={17} strokeWidth={1.6} />
             </a>
-            <span aria-hidden className="mx-1 h-5 w-px bg-[var(--line)]" />
-            <button type="button" onClick={onClose} className="icon-btn" aria-label={t(ui.pdf.close)}>
+            <span aria-hidden className="mx-1 h-5 w-px bg-rule" />
+            <button ref={closeBtn} type="button" onClick={onClose} className="icon-btn" aria-label={t(ui.pdf.close)}>
               <X size={18} strokeWidth={1.6} />
             </button>
           </div>
         </div>
 
-        {/* Le document, sur fond papier, comme une feuille posée */}
-        <div className="relative flex-1 bg-paper-2 p-2 md:p-4">
-          <iframe
-            ref={frame}
-            src={viewerSrc}
-            title={title}
-            className="h-full w-full rounded-lg bg-white shadow-[0_2px_12px_rgba(27,33,30,0.12)]"
-          />
+        <div className="flex-1 bg-paper-deep p-1.5 md:p-3">
+          <iframe ref={frame} src={viewerSrc} title={title} className="h-full w-full bg-white" />
         </div>
 
-        <p className="label flex items-center justify-center gap-3 border-t rule bg-card/70 px-4 py-2">
+        <p className="meta flex items-center justify-center gap-3 border-t border-rule px-4 py-2">
           <span>{t(ui.pdf.notShown)}</span>
-          <a href={src} target="_blank" rel="noreferrer" className="text-accent underline-offset-4 hover:underline">
-            {t(ui.pdf.fullscreen)}
-          </a>
-          <span aria-hidden>·</span>
-          <a href={src} download className="text-accent underline-offset-4 hover:underline">
-            {t(ui.pdf.download)}
+          <a href={src} target="_blank" rel="noreferrer" className="link">
+            {t(ui.pdf.newTab)}
           </a>
         </p>
       </div>
